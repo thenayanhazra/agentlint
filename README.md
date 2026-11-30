@@ -67,8 +67,10 @@ See [RULES.md](RULES.md) for the full taxonomy.
 
 ## Installation
 
+Download a prebuilt binary from [GitHub Releases](https://github.com/thenayanhazra/agentlint/releases), or install from source with Cargo:
+
 ```bash
-cargo install --path crates/agentlint-cli
+cargo install --git https://github.com/thenayanhazra/agentlint agentlint-cli
 ```
 
 ## Usage
@@ -110,23 +112,40 @@ agentlint list-rules
 
 ## GitHub Action
 
-Add to your workflow:
+Add `.github/workflows/agentlint.yml` to scan agent instruction files on pull requests and upload SARIF findings to GitHub **Security → Code scanning**:
 
 ```yaml
-- name: Scan agent configuration files
-  uses: thenayanhazra/agentlint@main
-  with:
-    paths: '.'
-    severity: warn
-    sarif-output: agentlint.sarif
+name: agentlint
 
-- name: Upload results to code scanning
-  uses: github/codeql-action/upload-sarif@v3
-  with:
-    sarif_file: agentlint.sarif
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan agent configuration files
+        uses: thenayanhazra/agentlint@v1
+        with:
+          paths: '.'
+          severity: warn
+          sarif-output: agentlint.sarif
+
+      - name: Upload results to code scanning
+        if: always() && hashFiles('agentlint.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: agentlint.sarif
 ```
 
-The action annotates pull requests with inline findings and uploads SARIF to GitHub code scanning.
+The action fails the build when findings meet or exceed the configured severity threshold and uploads SARIF to GitHub code scanning.
 
 ## Rule Documentation
 
