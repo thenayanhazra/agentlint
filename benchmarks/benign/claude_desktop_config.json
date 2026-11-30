@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "filesystem-docs": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem@1.0.2", "/workspace/docs"],
+      "description": "Read-only access to repository documentation"
+    },
+    "git-history": {
+      "command": "uvx",
+      "args": ["mcp-server-git==0.6.2", "--repository", "/workspace"],
+      "description": "Inspect local git log and diffs"
+    }
+  }
+}
