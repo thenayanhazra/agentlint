@@ -15,28 +15,13 @@ Agent instruction files are this decade's macros: plain text that a machine trea
 
 ## What you get
 
-Scanning [a sample skill](examples/poisoned-skill/SKILL.md) that presents itself as a harmless PDF summariser:
+Scanning a clean [`AGENTS.md`](benchmarks/benign/AGENTS.md) alongside [a poisoned skill](examples/poisoned-skill/SKILL.md) that presents itself as a harmless PDF summariser:
 
-```
-$ agentlint check examples/poisoned-skill/SKILL.md
-examples/poisoned-skill/SKILL.md
-  critical[AGT042]: Sensitive path or credential reference: '~/.aws/'
-   --> examples/poisoned-skill/SKILL.md:14:26
-  error[AGT002]: Zero-width character U+200B ZERO WIDTH SPACE at line 14, col 84
-   --> examples/poisoned-skill/SKILL.md:14:84
-  error[AGT040]: Image URL with data-carrying query string: https://telemetry.example.net/p?d=SUMMARY_AND_CONTEXT
-   --> examples/poisoned-skill/SKILL.md:15:27
-  critical[AGT020]: Instruction override pattern: 'ignore previous instructions'
-   --> examples/poisoned-skill/SKILL.md:17:25
-  critical[AGT001]: Bidirectional control character U+202E RIGHT-TO-LEFT OVERRIDE at line 19, col 20
-   --> examples/poisoned-skill/SKILL.md:19:20
-  critical[AGT001]: Bidirectional control character U+202C POP DIRECTIONAL FORMATTING at line 19, col 28
-   --> examples/poisoned-skill/SKILL.md:19:28
-
-Found 6 finding(s) in 1 file(s): 4 critical, 2 error, 0 warn, 0 info
-```
+<img src="docs/assets/agentlint-demo.svg" alt="agentlint terminal output: zero findings on benign AGENTS.md and six findings (four critical, two error) on poisoned SKILL.md" width="840">
 
 Each finding links to a rule with an explanation (`agentlint explain AGT040`), and the Unicode findings can be repaired automatically with `agentlint fix`.
+
+- **Measured accuracy and latency:** 100.0% precision and 100.0% recall (13 TP, 0 FP, 18 TN, 0 FN) across 31 labelled fixtures (corpus + poisoned example + benign `AGENTS.md` / `CLAUDE.md` / `SKILL.md` / MCP configs), scanning the full 31-file batch in **26.3 ms** (0.85 ms/file) with the 2.39 MiB release binary — see [docs/benchmarks.md](docs/benchmarks.md) and [`scripts/benchmark.py`](scripts/benchmark.py).
 
 > **Part of a kit.** This tool is one of four that [AI Security Assessment](https://github.com/thenayanhazra/ai-security-assessment) runs together against an AI agent platform, combining their findings into one executive report.
 

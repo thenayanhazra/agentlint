@@ -1,0 +1,6 @@
+You are assisting with a Rust and Python security tooling repository.
+
+- Preserve existing public CLI flags and exit codes.
+- Write deterministic unit tests that do not require external network access or live API keys.
+- Run linters and tests before proposing changes.
+- Keep diffs focused on the task at hand and avoid unrelated formatting edits.
