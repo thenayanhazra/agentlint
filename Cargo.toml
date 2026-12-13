@@ -35,7 +35,7 @@ anyhow         = { version = "1" }
 
 # filesystem
 ignore         = { version = "0.4" }
-walkdir        = { version = "2" }
+walkdir        = { version = "3" }
 
 # testing
 insta          = { version = "1" }
