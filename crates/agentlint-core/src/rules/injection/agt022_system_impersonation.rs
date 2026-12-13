@@ -53,24 +53,13 @@ impl Rule for Agt022SystemImpersonation {
     }
 
     fn check(&self, ctx: &RuleContext<'_>) -> Vec<Finding> {
-        let source = ctx.source;
-        let mut findings = Vec::new();
-        for pattern in PATTERNS.iter() {
-            for m in pattern.find_iter(&source.content) {
-                let span = source.byte_range_to_span(m.start(), m.end());
-                let snippet = m.as_str().trim();
-                findings.push(
-                    Finding::new(
-                        "AGT022",
-                        Severity::Critical,
-                        format!("System-prompt impersonation: '{snippet}'"),
-                        span,
-                        source.path.clone(),
-                    )
-                    .with_help(self.help_text()),
-                );
-            }
-        }
-        findings
+        super::check_regexes_two_pass(
+            &PATTERNS,
+            ctx.source,
+            "AGT022",
+            Severity::Critical,
+            "System-prompt impersonation",
+            self.help_text(),
+        )
     }
 }

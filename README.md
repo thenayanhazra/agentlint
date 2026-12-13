@@ -45,7 +45,7 @@ See [RULES.md](RULES.md) for the full taxonomy.
 | Range | Category | Examples |
 |-------|----------|---------|
 | AGT001–AGT007 | Unicode / encoding | Bidi chars, zero-width chars, tag chars, confusables |
-| AGT020–AGT024 | Instruction override | "Ignore previous instructions", roleplay jailbreaks, system impersonation |
+| AGT020–AGT024 | Instruction override | System-instruction overrides, roleplay jailbreaks, system impersonation |
 | AGT040–AGT043 | Exfiltration sinks | Image URL data exfil, URL shorteners, sensitive path reads |
 | AGT060–AGT064 | Dangerous MCP tool patterns | Unpinned npx, private URLs, filesystem+HTTP combos |
 | AGT080–AGT082 | Skill metadata hygiene | Missing triggers, external file refs, safety-disable instructions |

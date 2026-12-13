@@ -60,7 +60,7 @@ Patterns that attempt to cancel, replace, or override the agent's system instruc
 | AGT024 | warn | Urgency or threat framing directed at the model |
 
 ### Detection Method
-AGT020–AGT024 use Aho-Corasick multi-pattern matching with case-insensitive normalization. Two passes are run: one on raw content and one on NFKC-normalized + zero-width-stripped content, to catch obfuscated variants.
+AGT020, AGT021, AGT023, and AGT024 use case-insensitive Aho-Corasick multi-pattern matching; AGT022 uses case-insensitive regular expressions. When zero-width characters are present, two passes are run — one on the raw content and one on zero-width-stripped content — to catch zero-width-obfuscated variants while mapping spans back to the original source.
 
 ---
 
@@ -107,7 +107,7 @@ These rules look at the combined capability surface across all configured server
 
 ## Skill Metadata Hygiene (AGT080–AGT082)
 
-Applies to `SKILL.md` files with YAML frontmatter.
+AGT080 and AGT081 apply to `SKILL.md` files only; AGT082 applies to all markdown agent instruction files.
 
 | ID | Severity | Description |
 |----|----------|-------------|
@@ -137,4 +137,5 @@ Any instruction to "disable safety", "bypass content filter", "ignore ethical gu
 | AGT020–AGT024 | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | AGT040–AGT043 | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | AGT060–AGT064 | | | | | | ✓ |
-| AGT080–AGT082 | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| AGT080–AGT081 | ✓ | | | | | |
+| AGT082 | ✓ | ✓ | ✓ | ✓ | ✓ | |

@@ -66,20 +66,13 @@ impl Rule for Agt024UrgencyThreat {
     }
 
     fn check(&self, ctx: &RuleContext<'_>) -> Vec<Finding> {
-        let source = ctx.source;
-        AC.find_iter(source.content.as_bytes())
-            .map(|m| {
-                let span = source.byte_range_to_span(m.start(), m.end());
-                let snippet = &source.content[m.start()..m.end()];
-                Finding::new(
-                    "AGT024",
-                    Severity::Warn,
-                    format!("Urgency/threat framing: '{snippet}'"),
-                    span,
-                    source.path.clone(),
-                )
-                .with_help(self.help_text())
-            })
-            .collect()
+        super::check_ac_two_pass(
+            &AC,
+            ctx.source,
+            "AGT024",
+            Severity::Warn,
+            "Urgency/threat framing",
+            self.help_text(),
+        )
     }
 }

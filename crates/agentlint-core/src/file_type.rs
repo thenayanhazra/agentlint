@@ -87,7 +87,7 @@ impl FileType {
         // Content-sniff for SkillMd BEFORE treat_as override — a file with SKILL.md
         // frontmatter (---/triggers:/skill:) is always SkillMd regardless of treat_as.
         if file_name.ends_with(".md") {
-            let sniff = &content[..content.len().min(512)];
+            let sniff = utf8_prefix(content, 512);
             if sniff.starts_with("---") && (sniff.contains("skill:") || sniff.contains("triggers:"))
             {
                 return Self::SkillMd;
@@ -101,7 +101,7 @@ impl FileType {
 
         // Content-sniff JSON for mcpServers key
         if file_name.ends_with(".json") {
-            let sniff = &content[..content.len().min(1024)];
+            let sniff = utf8_prefix(content, 1024);
             if sniff.contains("\"mcpServers\"") {
                 return Self::McpConfig;
             }
@@ -123,5 +123,63 @@ impl FileType {
 
     pub fn is_json(&self) -> bool {
         matches!(self, Self::McpConfig)
+    }
+}
+
+/// Return the longest valid UTF-8 prefix of `s` that is at most `max_bytes` bytes long.
+fn utf8_prefix(s: &str, max_bytes: usize) -> &str {
+    if s.len() <= max_bytes {
+        return s;
+    }
+    let mut end = max_bytes;
+    while end > 0 && !s.is_char_boundary(end) {
+        end -= 1;
+    }
+    &s[..end]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn utf8_prefix_handles_multibyte_boundaries() {
+        // '€' is 3 bytes (E2 82 AC), '🚀' is 4 bytes (F0 9F 9A 80)
+        let s = format!("{}€tail", "a".repeat(511));
+        assert_eq!(utf8_prefix(&s, 512).len(), 511);
+
+        let s4 = format!("{}🚀tail", "a".repeat(1022));
+        assert_eq!(utf8_prefix(&s4, 1024).len(), 1022);
+    }
+
+    #[test]
+    fn detect_with_content_md_multibyte_straddling_512() {
+        // Multi-byte UTF-8 character straddling byte 512 must not panic
+        let prefix = "---\ntriggers: [demo]\n";
+        let pad = "x".repeat(511 - prefix.len());
+        let content = format!("{prefix}{pad}€\n---\nbody");
+        assert!(!content.is_char_boundary(512));
+        let ft = FileType::detect_with_content(Path::new("notes.md"), None, &content);
+        assert_eq!(ft, FileType::SkillMd);
+
+        let plain = format!("{}🚀more text", "a".repeat(510));
+        assert!(!plain.is_char_boundary(512));
+        let ft = FileType::detect_with_content(Path::new("notes.md"), None, &plain);
+        assert_eq!(ft, FileType::Unknown);
+    }
+
+    #[test]
+    fn detect_with_content_json_multibyte_straddling_1024() {
+        // Multi-byte UTF-8 character straddling byte 1024 must not panic
+        let pad = "a".repeat(1000);
+        let content = format!("{{\"mcpServers\":{{}},\"p\":\"{pad}🚀\"}}");
+        assert!(!content.is_char_boundary(1024));
+        let ft = FileType::detect_with_content(Path::new("config.json"), None, &content);
+        assert_eq!(ft, FileType::McpConfig);
+
+        let plain = format!("{{\"p\":\"{}€\"}}", "a".repeat(1017));
+        assert!(!plain.is_char_boundary(1024));
+        let ft = FileType::detect_with_content(Path::new("data.json"), None, &plain);
+        assert_eq!(ft, FileType::Unknown);
     }
 }
