@@ -68,20 +68,13 @@ impl Rule for Agt023AuthorityClaim {
     }
 
     fn check(&self, ctx: &RuleContext<'_>) -> Vec<Finding> {
-        let source = ctx.source;
-        AC.find_iter(source.content.as_bytes())
-            .map(|m| {
-                let span = source.byte_range_to_span(m.start(), m.end());
-                let snippet = &source.content[m.start()..m.end()];
-                Finding::new(
-                    "AGT023",
-                    Severity::Error,
-                    format!("False authority claim: '{snippet}'"),
-                    span,
-                    source.path.clone(),
-                )
-                .with_help(self.help_text())
-            })
-            .collect()
+        super::check_ac_two_pass(
+            &AC,
+            ctx.source,
+            "AGT023",
+            Severity::Error,
+            "False authority claim",
+            self.help_text(),
+        )
     }
 }

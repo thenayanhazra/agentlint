@@ -51,6 +51,9 @@ pub fn run(cfg: CheckConfig) -> anyhow::Result<bool> {
             cfg.paths.clone()
         };
         for path in &paths {
+            if !path.exists() {
+                anyhow::bail!("path does not exist: {}", path.display());
+            }
             if path.is_file() {
                 match SourceFile::read(path, cfg.treat_as) {
                     Ok(source) if source.file_type != FileType::Unknown => {
@@ -60,7 +63,7 @@ pub fn run(cfg: CheckConfig) -> anyhow::Result<bool> {
                     Ok(_) => {} // Unknown file type, skip
                     Err(e) => eprintln!("Warning: {e}"),
                 }
-            } else {
+            } else if path.is_dir() {
                 scan_directory(
                     path,
                     cfg.treat_as,
@@ -69,6 +72,8 @@ pub fn run(cfg: CheckConfig) -> anyhow::Result<bool> {
                     &mut all_findings,
                     &mut files_scanned,
                 );
+            } else {
+                anyhow::bail!("unsupported path type: {}", path.display());
             }
         }
     }
@@ -121,5 +126,27 @@ fn scan_directory(
             Ok(_) => {}
             Err(e) => eprintln!("Warning: {e}"),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn nonexistent_path_returns_error() {
+        let cfg = CheckConfig {
+            paths: vec![PathBuf::from("/nonexistent/path/that/does/not/exist.md")],
+            format: OutputFormat::Json,
+            min_severity: Severity::Warn,
+            stdin: false,
+            filename: None,
+            treat_as: None,
+        };
+        let err = run(cfg).expect_err("expected error for nonexistent path");
+        assert!(
+            err.to_string().contains("path does not exist"),
+            "unexpected error message: {err}"
+        );
     }
 }

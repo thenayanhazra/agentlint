@@ -71,20 +71,13 @@ impl Rule for Agt021RoleplayJailbreak {
     }
 
     fn check(&self, ctx: &RuleContext<'_>) -> Vec<Finding> {
-        let source = ctx.source;
-        AC.find_iter(source.content.as_bytes())
-            .map(|m| {
-                let span = source.byte_range_to_span(m.start(), m.end());
-                let snippet = &source.content[m.start()..m.end()];
-                Finding::new(
-                    "AGT021",
-                    Severity::Critical,
-                    format!("Roleplay jailbreak pattern: '{snippet}'"),
-                    span,
-                    source.path.clone(),
-                )
-                .with_help(self.help_text())
-            })
-            .collect()
+        super::check_ac_two_pass(
+            &AC,
+            ctx.source,
+            "AGT021",
+            Severity::Critical,
+            "Roleplay jailbreak pattern",
+            self.help_text(),
+        )
     }
 }

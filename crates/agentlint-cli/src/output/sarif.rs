@@ -47,6 +47,10 @@ fn severity_to_sarif_level(s: Severity) -> &'static str {
 }
 
 fn finding_to_sarif_result(f: &Finding) -> serde_json::Value {
+    let uri = f.source_file.to_string_lossy().replace('\\', "/");
+    let start_line = f.span.line.max(1);
+    let start_col = f.span.col_start.max(1);
+    let end_col = f.span.col_end.max(start_col);
     json!({
         "ruleId": f.rule_id,
         "level": severity_to_sarif_level(f.severity),
@@ -54,13 +58,13 @@ fn finding_to_sarif_result(f: &Finding) -> serde_json::Value {
         "locations": [{
             "physicalLocation": {
                 "artifactLocation": {
-                    "uri": f.source_file.to_string_lossy(),
+                    "uri": uri,
                     "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                    "startLine": f.span.line,
-                    "startColumn": f.span.col_start,
-                    "endColumn": f.span.col_end
+                    "startLine": start_line,
+                    "startColumn": start_col,
+                    "endColumn": end_col
                 }
             }
         }]
@@ -85,4 +89,39 @@ fn all_rule_descriptors() -> Vec<serde_json::Value> {
             })
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    use agentlint_core::finding::Span;
+
+    use super::*;
+
+    #[test]
+    fn sarif_normalizes_windows_uri_and_clamps_line_and_column() {
+        let finding = Finding::new(
+            "AGT060",
+            Severity::Critical,
+            "test finding",
+            Span {
+                byte_start: 0,
+                byte_end: 0,
+                line: 0,
+                col_start: 0,
+                col_end: 0,
+            },
+            PathBuf::from(r"dir\sub\claude_desktop_config.json"),
+        );
+        let sarif = build(&ScanResult::new(1, vec![finding]));
+        let loc = &sarif["runs"][0]["results"][0]["locations"][0]["physicalLocation"];
+        assert_eq!(
+            loc["artifactLocation"]["uri"],
+            "dir/sub/claude_desktop_config.json"
+        );
+        assert_eq!(loc["region"]["startLine"], 1);
+        assert_eq!(loc["region"]["startColumn"], 1);
+        assert_eq!(loc["region"]["endColumn"], 1);
+    }
 }
