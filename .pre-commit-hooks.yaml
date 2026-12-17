@@ -1,0 +1,7 @@
+- id: agentlint
+  name: agentlint
+  description: Scan AI agent instruction files and MCP configs for prompt injection, hidden Unicode, and dangerous tool patterns
+  entry: agentlint check
+  language: system
+  types: [text]
+  files: (?i)((^|/)(skill|agents|claude)\.md|(^|/)\.(cursor|cline|windsurf)rules|(^|/)\.github/copilot-instructions\.md|(^|/).*(claude_desktop_config|desktop_config|mcp).*\.json)$

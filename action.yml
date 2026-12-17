@@ -4,7 +4,7 @@ author: 'Nayan Hazra'
 
 branding:
   icon: 'shield'
-  color: 'red'
+  color: 'blue'
 
 inputs:
   paths:
@@ -44,10 +44,11 @@ runs:
         install_from_release() {
           local target ext bin
           case "${RUNNER_OS_NAME}:${RUNNER_ARCH_NAME}" in
-            Linux:X64)   target="x86_64-unknown-linux-gnu"; ext="tar.gz"; bin="agentlint" ;;
-            macOS:ARM64) target="aarch64-apple-darwin";     ext="tar.gz"; bin="agentlint" ;;
-            macOS:X64)   target="x86_64-apple-darwin";      ext="tar.gz"; bin="agentlint" ;;
-            Windows:X64) target="x86_64-pc-windows-msvc";   ext="zip";    bin="agentlint.exe" ;;
+            Linux:X64|Linux:x86_64)      target="x86_64-unknown-linux-gnu";  ext="tar.gz"; bin="agentlint" ;;
+            Linux:ARM64|Linux:aarch64)   target="aarch64-unknown-linux-gnu"; ext="tar.gz"; bin="agentlint" ;;
+            macOS:ARM64|macOS:aarch64)   target="aarch64-apple-darwin";      ext="tar.gz"; bin="agentlint" ;;
+            macOS:X64|macOS:x86_64)      target="x86_64-apple-darwin";       ext="tar.gz"; bin="agentlint" ;;
+            Windows:X64|Windows:x86_64)  target="x86_64-pc-windows-msvc";    ext="zip";    bin="agentlint.exe" ;;
             *) return 1 ;;
           esac
 
@@ -59,7 +60,7 @@ runs:
             effective_url="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/thenayanhazra/agentlint/releases/latest || true)"
             tag="${effective_url##*/}"
             if [[ ! "${tag}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
-              return 1
+              tag="v0.2.0"
             fi
           fi
 
@@ -107,7 +108,7 @@ runs:
 
         if ! install_from_release; then
           echo "Prebuilt binary download unavailable; falling back to building from source with cargo..."
-          cargo install --locked --path "${ACTION_PATH}/crates/agentlint-cli" --quiet
+          cargo install --path "${ACTION_PATH}/crates/agentlint-cli" --quiet
         fi
 
     - name: Run agentlint
