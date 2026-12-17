@@ -130,6 +130,8 @@ jobs:
         if: startsWith(inputs.tag || github.ref_name, 'v0.') || startsWith(inputs.tag || github.ref_name, 'v1.')
         run: |
           TAG="${{ inputs.tag || github.ref_name }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git tag -fa v1 -m "Update v1 GitHub Action tag to ${TAG}" "${TAG}^{commit}"
           git push origin refs/tags/v1 --force
 
