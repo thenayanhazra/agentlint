@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to `agentlint` will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.2.0] - 2026-12-17
+
+### Added
+- Prebuilt binary download with SHA-256 checksum verification (`checksums-sha256.txt`) and `findings-count` / `files-scanned` outputs in `action.yml`, supporting Linux (`x86_64`, `aarch64`), macOS (`x86_64`, `aarch64`), and Windows (`x86_64`).
+- GitHub Actions Marketplace branding (`icon: shield`, `color: blue`) in `action.yml`.
+- Native Linux ARM64 (`aarch64-unknown-linux-gnu` on `ubuntu-24.04-arm`) release target in `.github/workflows/release.yml`, included in `checksums-sha256.txt`.
+- Opt-in `publish-crates` job in `.github/workflows/release.yml` (`vars.ENABLE_CRATES_PUBLISH == 'true'`) to publish `agentlint-core` and `agentlint-cli` to crates.io.
+- `.pre-commit-hooks.yaml` for running `agentlint check` as a pre-commit hook on agent instruction and MCP configuration files.
+- Homebrew formula template at `packaging/homebrew/agentlint.rb` and installation documentation for pre-commit, Homebrew, and crates.io in `README.md`.
+- Reproducible benchmark suite (`scripts/benchmark.py`), measured accuracy/latency report (`docs/benchmarks.md`), and terminal demo SVG.
+
+### Changed
+- Upgraded `tree-sitter` to `0.27`, `tree-sitter-md` to `0.5`, `saphyr` to `0.4.1`, `toml` to `1.2`, and `walkdir` to `3`.
+- Hardened CI and release workflows with full SHA-pinned GitHub Actions, explicit `permissions:`, and grouped Dependabot updates.
+
+### Fixed
+- UTF-8 char-boundary panic handling when slicing multi-byte content during file type detection and rule evaluation.
+- `AGT060` severity filter handling so unpinned MCP package findings honor configured severity thresholds.
+- Zero-width Unicode character stripping prior to downstream pattern matching so split injection phrases are reliably detected.
+- SARIF output generation and `agentlint fix` autofix behavior.
+
+## [0.1.0] - 2026-11-30
+
+### Added
+- Initial public release of `agentlint` (`agentlint-core`, `agentlint-cli`, `agentlint-action`).
+- Static analysis rules across Unicode/encoding (`AGT001`–`AGT007`), instruction override (`AGT020`–`AGT024`), exfiltration sinks (`AGT040`–`AGT043`), dangerous MCP tool patterns (`AGT060`–`AGT064`), and skill metadata hygiene (`AGT080`–`AGT082`).
+- Support for `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.clinerules`, `.windsurfrules`, `.github/copilot-instructions.md`, and MCP JSON configs (`claude_desktop_config.json`).
+- Human, JSON, and SARIF 2.1.0 output formats, `agentlint fix` auto-remediation for Unicode findings, `agentlint explain`, `agentlint list-rules`, and composite GitHub Action.

@@ -52,10 +52,39 @@ See [RULES.md](RULES.md) for the full taxonomy.
 
 ## Installation
 
-Download a prebuilt binary from [GitHub Releases](https://github.com/thenayanhazra/agentlint/releases), or install from source with Cargo:
+### Prebuilt binaries
+
+Download a verified archive (`x86_64` / `aarch64` Linux and macOS, `x86_64` Windows) and `checksums-sha256.txt` from [GitHub Releases](https://github.com/thenayanhazra/agentlint/releases).
+
+### Cargo / crates.io
 
 ```bash
+# Install from crates.io
+cargo install agentlint-cli
+
+# Or install directly from GitHub
 cargo install --git https://github.com/thenayanhazra/agentlint agentlint-cli
+```
+
+### Homebrew
+
+A ready-to-use Homebrew formula template for macOS (`arm64` / `x86_64`) and Linux (`arm64` / `x86_64`) is provided at [`packaging/homebrew/agentlint.rb`](packaging/homebrew/agentlint.rb). Populate the SHA-256 digests from the release's `checksums-sha256.txt` and publish it to your tap:
+
+```bash
+brew tap thenayanhazra/tap
+brew install agentlint
+```
+
+### pre-commit
+
+With `agentlint` installed on your `PATH`, add the hook from [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) to `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/thenayanhazra/agentlint
+    rev: v0.2.0
+    hooks:
+      - id: agentlint
 ```
 
 ## Usage
