@@ -1,6 +1,6 @@
 [package]
 name    = "agentlint-action"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 publish = false
 
@@ -9,6 +9,6 @@ name = "agentlint-action"
 path = "src/main.rs"
 
 [dependencies]
-agentlint-core = { version = "0.2.0", path = "../agentlint-core" }
+agentlint-core = { version = "0.3.0", path = "../agentlint-core" }
 serde_json     = { workspace = true }
 ignore         = { workspace = true }

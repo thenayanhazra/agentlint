@@ -60,7 +60,7 @@ runs:
             effective_url="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/thenayanhazra/agentlint/releases/latest || true)"
             tag="${effective_url##*/}"
             if [[ ! "${tag}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
-              tag="v0.2.0"
+              tag="v0.3.0"
             fi
           fi
 

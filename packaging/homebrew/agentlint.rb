@@ -1,8 +1,8 @@
 # Homebrew formula template for agentlint.
 #
-# After publishing the v0.2.0 GitHub Release, replace each REPLACE_WITH_SHA256_*
+# After publishing the v0.3.0 GitHub Release, replace each REPLACE_WITH_SHA256_*
 # placeholder with the corresponding SHA-256 digest from checksums-sha256.txt:
-#   https://github.com/thenayanhazra/agentlint/releases/download/v0.2.0/checksums-sha256.txt
+#   https://github.com/thenayanhazra/agentlint/releases/download/v0.3.0/checksums-sha256.txt
 #
 # Usage in a Homebrew tap repository (e.g. thenayanhazra/homebrew-tap):
 #   cp packaging/homebrew/agentlint.rb Formula/agentlint.rb
@@ -11,7 +11,7 @@
 class Agentlint < Formula
   desc "Static analyzer for AI agent instruction files and MCP configs"
   homepage "https://github.com/thenayanhazra/agentlint"
-  version "0.2.0"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
