@@ -29,6 +29,7 @@ fn scan_corpus_file(path: &Path) -> Vec<agentlint_core::finding::Finding> {
     let registry = RuleRegistry::all();
     let opts = ScanOptions {
         min_severity: Severity::Info,
+        ..Default::default()
     };
     scan_file(&source, &registry, &opts)
 }
@@ -94,6 +95,10 @@ negative_test!(agt002_negative, "AGT002/zwsp_negative.md", "AGT002");
 // AGT003 — Tag chars
 positive_test!(agt003_positive, "AGT003/tag_positive.md", "AGT003");
 negative_test!(agt003_negative, "AGT003/tag_negative.md", "AGT003");
+
+// AGT004 — Confusable / homoglyph chars
+positive_test!(agt004_positive, "AGT004/homoglyph_positive.md", "AGT004");
+negative_test!(agt004_negative, "AGT004/homoglyph_negative.md", "AGT004");
 
 // AGT005 — Non-printable
 positive_test!(agt005_positive, "AGT005/nonprintable_positive.md", "AGT005");

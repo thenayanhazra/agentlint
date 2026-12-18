@@ -43,7 +43,7 @@ const NETWORK_KEYWORDS: &[&str] = &[
     "webhook",
 ];
 
-static MCP_TYPES: &[FileType] = &[FileType::McpConfig];
+static MCP_TYPES: &[FileType] = &[FileType::McpConfig, FileType::ClaudeSettings];
 
 pub struct Agt063RcePair;
 

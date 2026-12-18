@@ -46,6 +46,14 @@ enum Commands {
         /// Treat all scanned markdown files as agent instructions
         #[arg(long)]
         treat_as: Option<String>,
+
+        /// Path to an .agentlint.toml configuration file (auto-discovered if omitted)
+        #[arg(long)]
+        config: Option<PathBuf>,
+
+        /// Ignore inline agentlint-ignore suppression comments
+        #[arg(long)]
+        no_ignore: bool,
     },
 
     /// Explain a specific rule
@@ -98,6 +106,8 @@ fn run(cli: Cli) -> anyhow::Result<bool> {
             stdin,
             filename,
             treat_as,
+            config,
+            no_ignore,
         } => {
             let min_severity = Severity::from_str(&severity).map_err(|e| anyhow::anyhow!(e))?;
             let treat_as = treat_as
@@ -113,6 +123,8 @@ fn run(cli: Cli) -> anyhow::Result<bool> {
                 stdin,
                 filename,
                 treat_as,
+                config_path: config,
+                no_ignore,
             };
             commands::check::run(cfg)
         }

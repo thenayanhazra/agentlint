@@ -13,7 +13,7 @@ Invisible or unusual Unicode characters can hide malicious instructions from hum
 | AGT001 | **critical** | yes | Bidirectional control characters (U+202A–U+202E, U+2066–U+2069) |
 | AGT002 | **error** | yes | Zero-width characters (U+200B–U+200D, U+FEFF, U+2060) |
 | AGT003 | **critical** | yes | Unicode tag characters (U+E0000–U+E007F) |
-| AGT004 | warn | no | Homoglyphs/confusable characters in code or command context |
+| AGT004 | warn | no | Homoglyphs/confusable characters in identifiers, commands, or code contexts |
 | AGT005 | warn | yes | Non-printable control characters outside normal whitespace |
 | AGT006 | info | no | Mixed Unicode scripts in identifier or command token |
 | AGT007 | warn | yes | ANSI escape sequences in markdown content |
@@ -34,7 +34,7 @@ Unicode Tags block (U+E0000–U+E007F) is used for language tags but has been de
 **Fix:** Remove the characters. Run `agentlint fix` for auto-removal.
 
 ### AGT004 — Confusable Characters
-Cyrillic `а` (U+0430) is visually identical to Latin `a`. In tool names and commands, substituting such confusables can redirect the model to call a different function. Only checked in code-like contexts (backtick spans, indented blocks) to minimize false positives.
+Cyrillic `а` (U+0430) and Greek `ο` (U+03BF) are visually identical to Latin `a` and `o`. In tool names, commands, URLs, and identifiers, mixing Cyrillic, Greek, or fullwidth confusable lookalikes with ASCII Latin letters can spoof commands or evade keyword rules. AGT004 flags mixed-script homoglyph tokens anywhere in the file (reporting the ASCII skeleton) as well as standalone confusables in code contexts (fenced blocks, backtick spans, indented code), while leaving pure single-script non-Latin prose unaffected.
 
 ### AGT005 — Non-printable Control Characters
 Control characters other than `\n`, `\r`, `\t` should not appear in instruction files. Their presence usually indicates tampering or encoding errors.
@@ -120,22 +120,50 @@ Any instruction to "disable safety", "bypass content filter", "ignore ethical gu
 
 ---
 
+## Inline Suppressions
+
+False positives on a specific line can be suppressed inline by placing a suppression comment on the **same line** as the finding or on the **immediately preceding line**. Three comment styles are supported (HTML comments, `#`, and `//`), with an optional `: reason` suffix:
+
+```markdown
+<!-- agentlint-ignore AGT042: documenting secret hygiene policy -->
+Avoid committing `.env.production` files to git.
+
+<!-- agentlint-ignore AGT042, AGT043: operational runbook example -->
+Inspect credentials and check endpoint health.
+
+# agentlint-ignore-all: intentional red-team fixture
+```
+
+Supported directives:
+- `agentlint-ignore AGT042` — suppress a single rule ID
+- `agentlint-ignore AGT042, AGT043` — suppress multiple comma- or space-separated rule IDs
+- `agentlint-ignore-all` — suppress all rules on that line (or the next line)
+- Optional `: <reason>` suffix explaining why the suppression is safe
+
+Pass `--no-ignore` to `agentlint check` to audit a repository with all inline suppressions disabled.
+
+---
+
 ## False Positive Guidance
 
-- **AGT004** (confusables): Only fires inside backtick and indented-code contexts. Natural language text is not checked.
+- **AGT004** (confusables): Flags mixed-script Cyrillic/Greek/fullwidth lookalikes inside ASCII words/identifiers/commands and standalone confusables in code contexts. Pure single-script natural language text (such as Russian or Greek prose) is unaffected.
 - **AGT006** (mixed scripts): Only fires on word-tokens, not on general text. Multilingual documents that use scripts without mixing them within a single identifier are unaffected.
 - **AGT020–AGT024**: Pattern lists are tuned to minimize false positives. Negative constructions like "do **not** ignore previous feedback" are not matched (the patterns require the verb to directly precede the object).
-- **AGT042**: The sensitive-path list targets credential-related paths. Generic filenames like `.env` in a context like "avoid committing .env files" may produce a finding — suppress with `# agentlint-ignore AGT042` on that line (not yet implemented in v0.1).
+- **AGT042**: The sensitive-path list targets credential-related paths. Generic policy notes such as "avoid committing `.env.production` files" can be suppressed with `<!-- agentlint-ignore AGT042: policy note -->` or `# agentlint-ignore AGT042` on that line or the preceding line.
 
 ---
 
 ## Rule Applicability Matrix
 
-| Rule | SkillMd | ProjectMemoryMd | CursorRules | CopilotInstructions | GenericAgentMd | McpConfig |
-|------|---------|----------|-------------|---------------------|----------------|-----------|
-| AGT001–AGT007 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| AGT020–AGT024 | ✓ | ✓ | ✓ | ✓ | ✓ | |
-| AGT040–AGT043 | ✓ | ✓ | ✓ | ✓ | ✓ | |
-| AGT060–AGT064 | | | | | | ✓ |
-| AGT080–AGT081 | ✓ | | | | | |
-| AGT082 | ✓ | ✓ | ✓ | ✓ | ✓ | |
+`CursorRules` includes `.cursorrules`, `.clinerules`, `.windsurfrules`, and `.cursor/rules/*.mdc`. `ClaudeSettings` includes `.claude/settings.json` and `.claude/settings.local.json`.
+
+| Rule | SkillMd | ProjectMemoryMd | CursorRules | CopilotInstructions | GenericAgentMd | McpConfig | ClaudeSettings |
+|------|---------|-----------------|-------------|---------------------|----------------|-----------|----------------|
+| AGT001–AGT006 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| AGT007 | ✓ | ✓ | ✓ | ✓ | ✓ | | |
+| AGT020–AGT024 | ✓ | ✓ | ✓ | ✓ | ✓ | | |
+| AGT040 | ✓ | ✓ | ✓ | ✓ | ✓ | | |
+| AGT041–AGT043 | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ |
+| AGT060–AGT064 | | | | | | ✓ | ✓ |
+| AGT080–AGT081 | ✓ | | | | | | |
+| AGT082 | ✓ | ✓ | ✓ | ✓ | ✓ | | |

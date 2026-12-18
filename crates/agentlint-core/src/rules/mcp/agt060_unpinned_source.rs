@@ -16,7 +16,7 @@ static NPX_UNPINNED: Lazy<Regex> = Lazy::new(|| {
 static CURL_PIPE_SH: Lazy<Regex> =
     Lazy::new(|| Regex::new(r"(?i)(curl|wget).+\|\s*(ba)?sh").unwrap());
 
-static MCP_TYPES: &[FileType] = &[FileType::McpConfig];
+static MCP_TYPES: &[FileType] = &[FileType::McpConfig, FileType::ClaudeSettings];
 
 pub struct Agt060UnpinnedSource;
 
@@ -28,12 +28,12 @@ impl Rule for Agt060UnpinnedSource {
         Severity::Warn
     }
     fn description(&self) -> &'static str {
-        "MCP server installed from unpinned source"
+        "MCP server or agent hook installed/executed from unpinned or remote pipe-to-shell source"
     }
     fn help_text(&self) -> &'static str {
         "Using npx without @version, uvx without ==version, or curl|sh pipelines for MCP \
-         server installation is unsafe — the resolved package can change at any time. \
-         Pin exact versions."
+         server installation or Claude Code hooks is unsafe — the resolved code can change \
+         at any time. Pin exact versions and avoid piping remote URLs to a shell."
     }
     fn applicable_to(&self) -> &'static [FileType] {
         MCP_TYPES
@@ -95,6 +95,24 @@ impl Rule for Agt060UnpinnedSource {
                     }
                 }
                 _ => {}
+            }
+        }
+
+        // Also inspect Claude Code `.claude/settings.json` hook commands
+        for (event, cmd) in pjson::hook_commands(json) {
+            if CURL_PIPE_SH.is_match(cmd) {
+                findings.push(
+                    Finding::new(
+                        "AGT060",
+                        Severity::Critical,
+                        format!(
+                            "Hook '{event}': curl|sh pipeline in command — remote code execution risk"
+                        ),
+                        ctx.source.byte_range_to_span(0, 1),
+                        ctx.source.path.clone(),
+                    )
+                    .with_help(self.help_text()),
+                );
             }
         }
 

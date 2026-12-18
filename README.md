@@ -99,12 +99,18 @@ agentlint check .
 # Minimum severity filter
 agentlint check . --severity error
 
+# Use an explicit config file (auto-discovered from .agentlint.toml by default)
+agentlint check . --config .agentlint.toml
+
+# Audit with inline suppressions disabled
+agentlint check . --no-ignore
+
 # Output formats
 agentlint check SKILL.md --format json
 agentlint check SKILL.md --format sarif > results.sarif
 
 # Read from stdin
-cat SKILL.md | agentlint check --stdin --filename SKILL.md
+agentlint check --stdin --filename SKILL.md < SKILL.md
 
 # Auto-fix fixable findings
 agentlint fix SKILL.md
@@ -115,6 +121,27 @@ agentlint explain AGT020
 # List all rules
 agentlint list-rules
 ```
+
+### Configuration (`.agentlint.toml`)
+
+Place an `.agentlint.toml` file in your repository root (auto-discovered when scanning any subdirectory, or passed explicitly via `--config <path>`) to customize rule behavior:
+
+```toml
+# Rules to disable repository-wide
+ignore_rules = ["AGT080"]
+
+# Glob or substring path patterns to skip during directory scans
+exclude_paths = ["vendor/**", "tests/fixtures/**"]
+
+# Trusted hosts exempt from AGT040 / AGT041 exfiltration checks
+allowlisted_domains = ["cdn.company.example", "*.internal.example"]
+
+# Override default severity per rule ("info", "warn", "error", "critical")
+[severity_overrides]
+AGT060 = "critical"
+```
+
+For targeted one-off exceptions, add an inline suppression comment (`<!-- agentlint-ignore AGT042: reason -->`, `# agentlint-ignore AGT042`, or `// agentlint-ignore-all`) on the finding's line or the immediately preceding line. See [RULES.md](RULES.md#inline-suppressions) for syntax details.
 
 ### Exit Codes
 

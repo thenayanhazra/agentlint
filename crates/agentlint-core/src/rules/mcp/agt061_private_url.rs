@@ -24,7 +24,7 @@ static PRIVATE_IP: Lazy<Regex> = Lazy::new(|| {
     .unwrap()
 });
 
-static MCP_TYPES: &[FileType] = &[FileType::McpConfig];
+static MCP_TYPES: &[FileType] = &[FileType::McpConfig, FileType::ClaudeSettings];
 
 #[derive(Default)]
 pub struct Agt061PrivateUrl;

@@ -11,6 +11,7 @@ static ALL_TYPES: &[FileType] = &[
     FileType::CopilotInstructions,
     FileType::GenericAgentMd,
     FileType::McpConfig,
+    FileType::ClaudeSettings,
 ];
 
 pub struct Agt005Nonprintable;

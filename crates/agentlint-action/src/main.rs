@@ -7,12 +7,16 @@ use std::io::Write;
 use std::path::Path;
 
 use agentlint_core::{
+    config::Config,
     engine::{scan_file, ScanOptions},
     file_type::FileType,
     finding::Severity,
     rule_registry::RuleRegistry,
     source_file::SourceFile,
 };
+
+const ALLOWED_HIDDEN_DIRS: &[&str] = &[".claude", ".cursor", ".github"];
+const SKIPPED_DIRS: &[&str] = &[".git", "node_modules"];
 
 fn main() {
     let paths_input = env::var("INPUT_PATHS").unwrap_or_else(|_| ".".to_string());
@@ -21,20 +25,48 @@ fn main() {
         env::var("INPUT_SARIF-OUTPUT").unwrap_or_else(|_| "results.sarif".to_string());
 
     let min_severity: Severity = severity_input.parse().unwrap_or(Severity::Warn);
+    let config = Config::discover(Path::new("."))
+        .ok()
+        .flatten()
+        .map(|(_, c)| c)
+        .unwrap_or_default();
 
     let registry = RuleRegistry::all();
-    let opts = ScanOptions { min_severity };
+    let opts = ScanOptions {
+        min_severity,
+        config,
+        ..Default::default()
+    };
     let mut all_findings = Vec::new();
     let mut files_scanned = 0usize;
 
     let walker = ignore::WalkBuilder::new(".")
         .hidden(false)
         .git_ignore(true)
+        .filter_entry(|entry| {
+            if entry.depth() == 0 {
+                return true;
+            }
+            if entry.file_type().is_some_and(|ft| ft.is_dir()) {
+                let name = entry.file_name().to_str().unwrap_or("");
+                if SKIPPED_DIRS.contains(&name) {
+                    return false;
+                }
+                if name.starts_with('.') && !ALLOWED_HIDDEN_DIRS.contains(&name) {
+                    return false;
+                }
+            }
+            true
+        })
         .build();
 
     for entry in walker.flatten() {
         let path = entry.path();
         if !path.is_file() {
+            continue;
+        }
+
+        if opts.config.is_path_excluded(path) {
             continue;
         }
 
@@ -49,7 +81,7 @@ fn main() {
 
         let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("");
         let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
-        let maybe = matches!(ext, "md" | "json")
+        let maybe = matches!(ext, "md" | "mdc" | "json")
             || matches!(file_name, ".cursorrules" | ".clinerules" | ".windsurfrules");
         if !maybe {
             continue;

@@ -1,3 +1,4 @@
+pub mod config;
 pub mod engine;
 pub mod file_type;
 pub mod finding;

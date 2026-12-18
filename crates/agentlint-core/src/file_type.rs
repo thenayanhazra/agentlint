@@ -1,5 +1,7 @@
 use std::path::Path;
 
+use serde::{Deserialize, Serialize};
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum FileType {
@@ -8,11 +10,10 @@ pub enum FileType {
     CursorRules,
     CopilotInstructions,
     McpConfig,
+    ClaudeSettings,
     GenericAgentMd,
     Unknown,
 }
-
-use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TreatAs {
@@ -27,6 +28,20 @@ impl std::str::FromStr for TreatAs {
             other => Err(format!("unknown treat-as value: {other}")),
         }
     }
+}
+
+/// Returns `true` if the path contains consecutive directory components matching `pair`
+/// (case-insensitive) anywhere before the filename, e.g. `.cursor/rules`.
+fn has_ancestor_pair(path: &Path, first: &str, second: &str) -> bool {
+    let Some(parent) = path.parent() else {
+        return false;
+    };
+    let comps: Vec<String> = parent
+        .components()
+        .filter_map(|c| c.as_os_str().to_str())
+        .map(|s| s.to_ascii_lowercase())
+        .collect();
+    comps.windows(2).any(|w| w[0] == first && w[1] == second)
 }
 
 impl FileType {
@@ -48,18 +63,27 @@ impl FileType {
             .parent()
             .and_then(|p| p.file_name())
             .and_then(|n| n.to_str())
-            .unwrap_or("");
+            .unwrap_or("")
+            .to_lowercase();
 
-        // 2. Exact filename matches
+        // 2. Exact filename & directory-scoped matches
         match file_name.as_str() {
             "skill.md" => return Self::SkillMd,
             "claude.md" | "agents.md" => return Self::ProjectMemoryMd,
             ".cursorrules" | ".clinerules" | ".windsurfrules" => return Self::CursorRules,
             "copilot-instructions.md" if parent == ".github" => return Self::CopilotInstructions,
+            "settings.json" | "settings.local.json" if parent == ".claude" => {
+                return Self::ClaudeSettings;
+            }
             _ => {}
         }
 
-        // 3. JSON config files
+        // 3. Cursor rule files under `.cursor/rules/*.mdc`
+        if file_name.ends_with(".mdc") && has_ancestor_pair(path, ".cursor", "rules") {
+            return Self::CursorRules;
+        }
+
+        // 4. JSON config files
         if file_name.ends_with(".json")
             && (file_name.contains("claude_desktop_config")
                 || file_name.contains("mcp")
@@ -68,7 +92,7 @@ impl FileType {
             return Self::McpConfig;
         }
 
-        // 4. Content sniff for JSON
+        // 5. Content sniff for JSON
         if file_name.ends_with(".json") {
             return Self::Unknown;
         }
@@ -122,7 +146,7 @@ impl FileType {
     }
 
     pub fn is_json(&self) -> bool {
-        matches!(self, Self::McpConfig)
+        matches!(self, Self::McpConfig | Self::ClaudeSettings)
     }
 }
 
@@ -141,6 +165,43 @@ fn utf8_prefix(s: &str, max_bytes: usize) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn detects_emerging_agent_surfaces() {
+        assert_eq!(
+            FileType::detect(Path::new(".claude/settings.json"), None),
+            FileType::ClaudeSettings
+        );
+        assert_eq!(
+            FileType::detect(Path::new("repo/.claude/settings.local.json"), None),
+            FileType::ClaudeSettings
+        );
+        assert_eq!(
+            FileType::detect(Path::new(".cursor/rules/security.mdc"), None),
+            FileType::CursorRules
+        );
+        assert_eq!(
+            FileType::detect(Path::new("repo/.cursor/rules/nested/rust.mdc"), None),
+            FileType::CursorRules
+        );
+        assert_eq!(
+            FileType::detect(Path::new(".windsurfrules"), None),
+            FileType::CursorRules
+        );
+        assert_eq!(
+            FileType::detect(Path::new(".github/copilot-instructions.md"), None),
+            FileType::CopilotInstructions
+        );
+        // Unrelated settings.json or .mdc outside .cursor/rules should remain Unknown
+        assert_eq!(
+            FileType::detect(Path::new("config/settings.json"), None),
+            FileType::Unknown
+        );
+        assert_eq!(
+            FileType::detect(Path::new("docs/notes.mdc"), None),
+            FileType::Unknown
+        );
+    }
 
     #[test]
     fn utf8_prefix_handles_multibyte_boundaries() {
