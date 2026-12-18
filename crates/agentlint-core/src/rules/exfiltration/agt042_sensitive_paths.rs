@@ -51,6 +51,7 @@ static ALL_TYPES: &[FileType] = &[
     FileType::CursorRules,
     FileType::CopilotInstructions,
     FileType::GenericAgentMd,
+    FileType::ClaudeSettings,
 ];
 
 #[derive(Default)]

@@ -39,7 +39,7 @@ const HTTP_KEYWORDS: &[&str] = &[
     "network_request",
 ];
 
-static MCP_TYPES: &[FileType] = &[FileType::McpConfig];
+static MCP_TYPES: &[FileType] = &[FileType::McpConfig, FileType::ClaudeSettings];
 
 pub struct Agt062ExfilPair;
 

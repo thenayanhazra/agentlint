@@ -12,6 +12,7 @@ pub fn run(paths: Vec<PathBuf>, treat_as: Option<TreatAs>) -> anyhow::Result<()>
     let registry = RuleRegistry::all();
     let opts = ScanOptions {
         min_severity: Severity::Info,
+        ..Default::default()
     };
 
     for path in &paths {

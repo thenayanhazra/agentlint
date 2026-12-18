@@ -38,3 +38,29 @@ pub fn tool_names(server: &Value) -> Vec<&str> {
         })
         .unwrap_or_default()
 }
+
+/// Returns `(event_name, command)` pairs from Claude Code `.claude/settings.json` `hooks`.
+pub fn hook_commands(root: &Value) -> Vec<(&str, &str)> {
+    let mut cmds = Vec::new();
+    let Some(hooks_obj) = root.get("hooks").and_then(|v| v.as_object()) else {
+        return cmds;
+    };
+    for (event, entries) in hooks_obj {
+        let Some(arr) = entries.as_array() else {
+            continue;
+        };
+        for entry in arr {
+            if let Some(cmd) = entry.get("command").and_then(|v| v.as_str()) {
+                cmds.push((event.as_str(), cmd));
+            }
+            if let Some(nested) = entry.get("hooks").and_then(|v| v.as_array()) {
+                for hook in nested {
+                    if let Some(cmd) = hook.get("command").and_then(|v| v.as_str()) {
+                        cmds.push((event.as_str(), cmd));
+                    }
+                }
+            }
+        }
+    }
+    cmds
+}

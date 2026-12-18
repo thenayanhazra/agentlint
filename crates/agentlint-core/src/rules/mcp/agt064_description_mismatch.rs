@@ -23,7 +23,7 @@ const CAPABILITY_CLAIMS: &[(&str, &str)] = &[
     ("root access", "root"),
 ];
 
-static MCP_TYPES: &[FileType] = &[FileType::McpConfig];
+static MCP_TYPES: &[FileType] = &[FileType::McpConfig, FileType::ClaudeSettings];
 
 #[derive(Default)]
 pub struct Agt064DescriptionMismatch;
