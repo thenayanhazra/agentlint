@@ -82,7 +82,7 @@ With `agentlint` installed on your `PATH`, add the hook from [`.pre-commit-hooks
 ```yaml
 repos:
   - repo: https://github.com/thenayanhazra/agentlint
-    rev: v0.2.0
+    rev: v0.3.0
     hooks:
       - id: agentlint
 ```

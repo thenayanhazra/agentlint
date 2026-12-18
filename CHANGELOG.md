@@ -5,6 +5,17 @@ All notable changes to `agentlint` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-18
+
+### Added
+- Inline suppressions (`agentlint-ignore <RULE_ID>`, `agentlint-ignore-all`, and `--no-ignore` CLI flag) across HTML, `#`, and `//` comments on the same or preceding line.
+- Repository configuration via `.agentlint.toml` (auto-discovered or passed via `--config`) supporting `ignore_rules`, `severity_overrides`, `exclude_paths`, and `allowlisted_domains`.
+- Support for emerging AI agent configuration surfaces: `.claude/settings.json` / `.claude/settings.local.json`, `.cursor/rules/*.mdc`, `.windsurfrules`, and `.github/copilot-instructions.md`.
+- Pure-Rust Cyrillic, Greek, and fullwidth mixed-script homoglyph/confusable detection in `AGT004`.
+
+### Fixed
+- Configured bot git identity in `release.yml` so floating `v1` annotated tag updates succeed automatically on GitHub Actions runners.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
