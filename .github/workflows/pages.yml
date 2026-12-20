@@ -1,0 +1,69 @@
+name: Deploy WASM Playground to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build WASM Playground
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - name: Build agentlint-wasm (release, wasm32-unknown-unknown)
+        run: cargo build -p agentlint-wasm --target wasm32-unknown-unknown --release
+
+      - name: Install matching wasm-bindgen-cli
+        run: |
+          WB_VER=$(cargo metadata --format-version 1 | jq -r '.packages[] | select(.name == "wasm-bindgen") | .version' | head -n 1)
+          if [ -z "$WB_VER" ]; then
+            echo "ERROR: Could not determine wasm-bindgen version from cargo metadata"
+            exit 1
+          fi
+          echo "Installing wasm-bindgen-cli ${WB_VER}"
+          cargo install --locked wasm-bindgen-cli --version "$WB_VER"
+
+      - name: Generate WebAssembly JS bindings
+        run: |
+          wasm-bindgen \
+            --target web \
+            --no-typescript \
+            --out-dir playground/pkg \
+            target/wasm32-unknown-unknown/release/agentlint_wasm.wasm
+          test -s playground/pkg/agentlint_wasm_bg.wasm
+          test -s playground/pkg/agentlint_wasm.js
+          ls -lh playground/pkg/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: playground
+
+  deploy:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,9 +1,12 @@
 # agentlint
 
 [![CI](https://github.com/thenayanhazra/agentlint/actions/workflows/ci.yml/badge.svg)](https://github.com/thenayanhazra/agentlint/actions/workflows/ci.yml)
+[![Live Playground](https://img.shields.io/badge/Playground-Live%20WASM-0ea5e9.svg)](https://thenayanhazra.github.io/agentlint/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Checks the instruction files AI agents load (skills, project rules, MCP configs) for hidden attacks before an agent ever reads them.**
+
+Try it directly in your browser (100% client-side WebAssembly, zero data uploaded): **[Live Browser Playground](https://thenayanhazra.github.io/agentlint/)**.
 
 Agent instruction files are this decade's macros: plain text that a machine treats as commands, copied between repositories and pulled in from public skill marketplaces. agentlint scans them for invisible Unicode, override attempts, data-exfiltration tricks and dangerous tool configurations. It runs in milliseconds, from the terminal or as a GitHub Action.
 
@@ -22,6 +25,7 @@ Scanning a clean [`AGENTS.md`](benchmarks/benign/AGENTS.md) alongside [a poisone
 Each finding links to a rule with an explanation (`agentlint explain AGT040`), and the Unicode findings can be repaired automatically with `agentlint fix`.
 
 - **Measured accuracy and latency:** 100.0% precision and 100.0% recall (13 TP, 0 FP, 18 TN, 0 FN) across 31 labelled fixtures (corpus + poisoned example + benign `AGENTS.md` / `CLAUDE.md` / `SKILL.md` / MCP configs), scanning the full 31-file batch in **26.3 ms** (0.85 ms/file) with the 2.39 MiB release binary — see [docs/benchmarks.md](docs/benchmarks.md) and [`scripts/benchmark.py`](scripts/benchmark.py).
+- **Empirical corpus study (Study 1):** Anonymized public-repository scanner for measuring real-world rule prevalence across agent instruction surfaces — see [docs/empirical-study.md](docs/empirical-study.md) and [`scripts/corpus_study.py`](scripts/corpus_study.py).
 
 > **Part of a kit.** This tool is one of four that [AI Security Assessment](https://github.com/thenayanhazra/ai-security-assessment) runs together against an AI agent platform, combining their findings into one executive report.
 
@@ -68,11 +72,10 @@ cargo install --git https://github.com/thenayanhazra/agentlint agentlint-cli
 
 ### Homebrew
 
-A ready-to-use Homebrew formula template for macOS (`arm64` / `x86_64`) and Linux (`arm64` / `x86_64`) is provided at [`packaging/homebrew/agentlint.rb`](packaging/homebrew/agentlint.rb). Populate the SHA-256 digests from the release's `checksums-sha256.txt` and publish it to your tap:
+Install on macOS (`arm64` / `x86_64`) or Linux (`arm64` / `x86_64`) using the verified formula in [`packaging/homebrew/agentlint.rb`](packaging/homebrew/agentlint.rb):
 
 ```bash
-brew tap thenayanhazra/tap
-brew install agentlint
+brew install thenayanhazra/tap/agentlint
 ```
 
 ### pre-commit

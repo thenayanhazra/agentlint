@@ -1,13 +1,13 @@
-# Homebrew formula template for agentlint.
+# Homebrew formula for agentlint.
 #
-# After publishing the v0.3.0 GitHub Release, replace each REPLACE_WITH_SHA256_*
-# placeholder with the corresponding SHA-256 digest from checksums-sha256.txt:
+# Verified SHA-256 digests from v0.3.0 checksums-sha256.txt:
 #   https://github.com/thenayanhazra/agentlint/releases/download/v0.3.0/checksums-sha256.txt
 #
-# Usage in a Homebrew tap repository (e.g. thenayanhazra/homebrew-tap):
-#   cp packaging/homebrew/agentlint.rb Formula/agentlint.rb
+# Usage:
 #   brew tap thenayanhazra/tap
 #   brew install agentlint
+#   # or in one command:
+#   brew install thenayanhazra/tap/agentlint
 class Agentlint < Formula
   desc "Static analyzer for AI agent instruction files and MCP configs"
   homepage "https://github.com/thenayanhazra/agentlint"
@@ -17,24 +17,24 @@ class Agentlint < Formula
   on_macos do
     on_arm do
       url "https://github.com/thenayanhazra/agentlint/releases/download/v#{version}/agentlint-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "REPLACE_WITH_SHA256_AARCH64_APPLE_DARWIN"
+      sha256 "75451b1e36995fccd8e665ed5217f7044ec98b5dfaf840a84a03d58ecf217064"
     end
 
     on_intel do
       url "https://github.com/thenayanhazra/agentlint/releases/download/v#{version}/agentlint-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "REPLACE_WITH_SHA256_X86_64_APPLE_DARWIN"
+      sha256 "508011726420540ee4812ca3f879004902d646c4eb284069422e9c193169df28"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/thenayanhazra/agentlint/releases/download/v#{version}/agentlint-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "REPLACE_WITH_SHA256_AARCH64_UNKNOWN_LINUX_GNU"
+      sha256 "9bcffaf63ef964ccfd8f565558eebede237068dd9f60b449313fa8d153f72f4c"
     end
 
     on_intel do
       url "https://github.com/thenayanhazra/agentlint/releases/download/v#{version}/agentlint-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "REPLACE_WITH_SHA256_X86_64_UNKNOWN_LINUX_GNU"
+      sha256 "b783194e7edbbae06e41ad7c13199d4b05685dfe674508e325e6cc7897d8d6c9"
     end
   end
 
