@@ -1,5 +1,7 @@
 # Empirical Study 1: Public AI Agent Configuration Corpus Scanner
 
+> **Published baseline (December 2026, n = 176 public repos):** Read the full anonymized multi-surface findings in [docs/empirical-study-2026-12.md](empirical-study-2026-12.md) ([raw anonymized JSON](empirical-study-2026-12.json)).
+
 `scripts/corpus_study.py` is a zero-dependency Python 3.12 harness for measuring the real-world security hygiene of AI agent instruction files and MCP configurations across public repositories.
 
 ## What Study 1 Measures

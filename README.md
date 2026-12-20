@@ -25,7 +25,7 @@ Scanning a clean [`AGENTS.md`](benchmarks/benign/AGENTS.md) alongside [a poisone
 Each finding links to a rule with an explanation (`agentlint explain AGT040`), and the Unicode findings can be repaired automatically with `agentlint fix`.
 
 - **Measured accuracy and latency:** 100.0% precision and 100.0% recall (13 TP, 0 FP, 18 TN, 0 FN) across 31 labelled fixtures (corpus + poisoned example + benign `AGENTS.md` / `CLAUDE.md` / `SKILL.md` / MCP configs), scanning the full 31-file batch in **26.3 ms** (0.85 ms/file) with the 2.39 MiB release binary — see [docs/benchmarks.md](docs/benchmarks.md) and [`scripts/benchmark.py`](scripts/benchmark.py).
-- **Empirical corpus study (Study 1):** Anonymized public-repository scanner for measuring real-world rule prevalence across agent instruction surfaces — see [docs/empirical-study.md](docs/empirical-study.md) and [`scripts/corpus_study.py`](scripts/corpus_study.py).
+- **Empirical corpus study (Dec 2026, n = 176 public repos):** Stratified scan across all 8 agent configuration surfaces flagged **22.2% of repositories** (**10.2%** with Critical/Error findings; **76.0%** of `SKILL.md` repos vs **20.0%** of `AGENTS.md` / `.cursor/rules/*.mdc` and **12.0%** of `claude_desktop_config.json`) — see the full anonymized report in [docs/empirical-study-2026-12.md](docs/empirical-study-2026-12.md) ([JSON dataset](docs/empirical-study-2026-12.json), [methodology](docs/empirical-study.md), [`scripts/corpus_study.py`](scripts/corpus_study.py)).
 
 > **Part of a kit.** This tool is one of four that [AI Security Assessment](https://github.com/thenayanhazra/ai-security-assessment) runs together against an AI agent platform, combining their findings into one executive report.
 
