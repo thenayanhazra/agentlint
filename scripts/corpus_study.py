@@ -250,16 +250,19 @@ def discover_github_repos(
     limit: int = 200,
     search_delay: float = 2.5,
 ) -> dict[str, set[str]]:
-    """Discover up to `limit` unique public GitHub repos and their target file paths."""
+    """Discover up to `limit` unique public GitHub repos stratified across all target surfaces."""
     discovered: dict[str, set[str]] = {}
-    per_query_pages = max(1, min(3, (limit // 30) + 1))
+    num_surfaces = max(1, len(GITHUB_SEARCH_QUERIES))
+    per_surface_quota = max(1, (limit + num_surfaces - 1) // num_surfaces)
+    per_query_pages = max(1, min(3, (per_surface_quota + 29) // 30 + 1))
 
     for surface, query in GITHUB_SEARCH_QUERIES:
         if len(discovered) >= limit:
             break
+        added_for_surface = 0
         encoded_q = urllib.parse.quote(query, safe="")
         for page in range(1, per_query_pages + 1):
-            if len(discovered) >= limit:
+            if len(discovered) >= limit or added_for_surface >= per_surface_quota:
                 break
             endpoint = f"search/code?q={encoded_q}&per_page=30&page={page}"
             try:
@@ -286,9 +289,10 @@ def discover_github_repos(
                 if not is_target_agent_path(file_path):
                     continue
                 if full_name not in discovered:
-                    if len(discovered) >= limit:
+                    if len(discovered) >= limit or added_for_surface >= per_surface_quota:
                         continue
                     discovered[full_name] = set()
+                    added_for_surface += 1
                 discovered[full_name].add(file_path)
 
             if len(items) < 30:
