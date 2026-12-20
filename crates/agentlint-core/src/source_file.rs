@@ -1,5 +1,6 @@
 use std::path::{Path, PathBuf};
 
+#[cfg(not(target_arch = "wasm32"))]
 use miette::SourceSpan;
 use thiserror::Error;
 
@@ -97,11 +98,13 @@ impl SourceFile {
     }
 
     /// Convert a Span to a miette SourceSpan for use with miette diagnostics.
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn to_source_span(&self, span: &Span) -> SourceSpan {
         (span.byte_start, span.byte_end - span.byte_start).into()
     }
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 impl miette::SourceCode for SourceFile {
     fn read_span<'a>(
         &'a self,

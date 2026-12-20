@@ -3,6 +3,7 @@ members = [
     "crates/agentlint-core",
     "crates/agentlint-cli",
     "crates/agentlint-action",
+    "crates/agentlint-wasm",
 ]
 resolver = "2"
 
@@ -16,7 +17,7 @@ tree-sitter    = { version = "0.27" }
 tree-sitter-md = { version = "0.5" }
 
 # pattern matching
-regex          = { version = "1", default-features = false, features = ["std", "unicode-perl"] }
+regex          = { version = "1", default-features = false, features = ["std", "unicode-perl", "unicode-case"] }
 aho-corasick   = { version = "1", default-features = false }
 memchr         = { version = "2" }
 once_cell      = { version = "1" }

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>agentlint — Browser WASM Playground</title>
+  <meta name="description" content="Scan AI agent instruction files (SKILL.md, AGENTS.md, Cursor rules, Claude settings, MCP configs) for prompt injection, hidden Unicode, exfiltration, and RCE directly in your browser via WebAssembly.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+      <div class="brand-text">
+        <h1>agentlint <span class="subtitle">WASM Playground</span></h1>
+        <p class="tagline">Static security analyzer for AI agent instruction files &amp; MCP configs</p>
+      </div>
+      <span id="version-badge" class="pill pill-muted">loading wasm…</span>
+    </div>
+    <div class="topbar-links">
+      <span class="pill pill-privacy" title="Runs 100% locally in WebAssembly; no files are uploaded to any server">
+        100% Client-Side WASM
+      </span>
+      <a href="https://github.com/thenayanhazra/agentlint/blob/main/RULES.md" target="_blank" rel="noopener noreferrer" class="top-link">Rules</a>
+      <a href="https://github.com/thenayanhazra/agentlint" target="_blank" rel="noopener noreferrer" class="top-link">GitHub</a>
+    </div>
+  </header>
+
+  <div id="wasm-error-banner" class="error-banner" hidden>
+    <strong>WebAssembly module failed to load.</strong>
+    <span id="wasm-error-detail"></span>
+  </div>
+
+  <main class="shell">
+    <section class="presets-bar" aria-label="Attack Presets">
+      <span class="bar-label">Presets:</span>
+      <div id="preset-buttons" class="preset-group"></div>
+    </section>
+
+    <section class="controls-bar" aria-label="Scan Configuration">
+      <div class="control-item">
+        <label for="surface-select">Target Surface</label>
+        <select id="surface-select">
+          <option value="SKILL.md">SKILL.md</option>
+          <option value="AGENTS.md">AGENTS.md</option>
+          <option value=".cursor/rules/agent.mdc">.cursor/rules/agent.mdc</option>
+          <option value=".claude/settings.json">.claude/settings.json</option>
+          <option value="claude_desktop_config.json">claude_desktop_config.json</option>
+          <option value=".github/copilot-instructions.md">.github/copilot-instructions.md</option>
+        </select>
+      </div>
+
+      <div class="control-item">
+        <label for="severity-select">Min Severity</label>
+        <select id="severity-select">
+          <option value="info" selected>info (all)</option>
+          <option value="warn">warn</option>
+          <option value="error">error</option>
+          <option value="critical">critical</option>
+        </select>
+      </div>
+
+      <label class="toggle-control" for="suppressions-toggle">
+        <input type="checkbox" id="suppressions-toggle" checked>
+        <span>Respect inline suppressions</span>
+      </label>
+
+      <div class="cli-box" title="Equivalent CLI command">
+        <code id="cli-command">agentlint check SKILL.md --severity info</code>
+        <button type="button" id="copy-cli-btn" class="btn btn-xs">Copy CLI</button>
+      </div>
+    </section>
+
+    <section class="workbench">
+      <div class="panel editor-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span id="active-filename" class="mono-title">SKILL.md</span>
+            <span id="detected-type-badge" class="pill pill-muted">skill_md</span>
+          </div>
+          <div class="panel-actions">
+            <span id="editor-meta" class="meta-text">0 lines</span>
+            <button type="button" id="reset-preset-btn" class="btn btn-xs">Reset</button>
+            <button type="button" id="clear-editor-btn" class="btn btn-xs">Clear</button>
+          </div>
+        </div>
+        <div class="editor-container">
+          <div id="line-gutter" class="line-gutter" aria-hidden="true">1</div>
+          <textarea
+            id="code-editor"
+            class="code-editor"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            aria-label="Agent configuration file editor"
+            placeholder="Paste a SKILL.md, AGENTS.md, .cursor/rules/*.mdc, .claude/settings.json, or claude_desktop_config.json file here..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="panel results-panel">
+        <div class="summary-strip" aria-label="Finding Severity Summary">
+          <span class="sev-pill sev-critical">Critical <strong id="count-critical">0</strong></span>
+          <span class="sev-pill sev-error">Error <strong id="count-error">0</strong></span>
+          <span class="sev-pill sev-warn">Warn <strong id="count-warn">0</strong></span>
+          <span class="sev-pill sev-info">Info <strong id="count-info">0</strong></span>
+          <span class="sev-pill sev-fixable">Fixable <strong id="count-fixable">0</strong></span>
+          <span id="scan-latency" class="latency-tag">—</span>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="findings" role="tab" aria-selected="true">
+            Findings <span id="tab-badge-findings" class="tab-badge">0</span>
+          </button>
+          <button type="button" class="tab" data-tab="autofix" role="tab" aria-selected="false">
+            Autofix Preview <span id="tab-badge-autofix" class="tab-badge">0</span>
+          </button>
+          <button type="button" class="tab" data-tab="sarif" role="tab" aria-selected="false">
+            SARIF JSON
+          </button>
+          <button type="button" class="tab" data-tab="rules" role="tab" aria-selected="false">
+            All 24 Rules
+          </button>
+        </div>
+
+        <div id="tab-findings" class="tab-content active" role="tabpanel">
+          <div id="findings-list" class="findings-list"></div>
+        </div>
+
+        <div id="tab-autofix" class="tab-content" role="tabpanel" hidden>
+          <div class="subtoolbar">
+            <span id="autofix-summary" class="meta-text">No autofixable findings.</span>
+            <button type="button" id="apply-autofix-btn" class="btn btn-primary" disabled>
+              Apply Autofix to Editor
+            </button>
+          </div>
+          <div id="autofix-diff" class="diff-view"></div>
+        </div>
+
+        <div id="tab-sarif" class="tab-content" role="tabpanel" hidden>
+          <div class="subtoolbar">
+            <span class="meta-text">SARIF 2.1.0 (GitHub Code Scanning compatible)</span>
+            <div class="btn-row">
+              <button type="button" id="copy-sarif-btn" class="btn btn-xs">Copy JSON</button>
+              <button type="button" id="download-sarif-btn" class="btn btn-primary btn-xs">Download .sarif</button>
+            </div>
+          </div>
+          <pre id="sarif-output" class="code-output"></pre>
+        </div>
+
+        <div id="tab-rules" class="tab-content" role="tabpanel" hidden>
+          <div class="subtoolbar rules-filter-bar">
+            <input
+              type="search"
+              id="rules-search"
+              class="search-input"
+              placeholder="Filter rules by ID, name, category, or description..."
+              aria-label="Filter rules"
+            >
+            <select id="rules-category-filter" aria-label="Filter by category">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+          <div id="rules-list" class="rules-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Built with Rust &amp; WebAssembly · <a href="https://github.com/thenayanhazra/agentlint" target="_blank" rel="noopener noreferrer">thenayanhazra/agentlint</a> (MIT)</span>
+    <span>Tip: Click any finding to jump to its line in the editor.</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
