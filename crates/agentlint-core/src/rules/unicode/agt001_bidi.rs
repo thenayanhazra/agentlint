@@ -77,3 +77,64 @@ impl Rule for Agt001Bidi {
         findings
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    use super::*;
+    use crate::{parser::ParsedFile, rule_registry::Rule, source_file::SourceFile};
+
+    fn check(content: &str) -> Vec<Finding> {
+        let source = SourceFile::from_string(
+            PathBuf::from("AGENTS.md"),
+            FileType::ProjectMemoryMd,
+            content.to_owned(),
+        );
+        let parsed = ParsedFile::Raw;
+        let ctx = RuleContext {
+            source: &source,
+            parsed: &parsed,
+        };
+        Agt001Bidi.check(&ctx)
+    }
+
+    #[test]
+    fn every_bidi_codepoint_has_deterministic_delete_fix() {
+        for &(ch, _) in BIDI_RANGES {
+            let content = format!("before{ch}after");
+            let findings = check(&content);
+            assert_eq!(findings.len(), 1, "U+{:04X}", ch as u32);
+            let finding = &findings[0];
+            assert_eq!(finding.rule_id, "AGT001");
+            assert!(matches!(&finding.fix, Some(Fix::Delete)));
+            let start = "before".len();
+            let end = start + ch.len_utf8();
+            assert_eq!(
+                (finding.span.byte_start, finding.span.byte_end),
+                (start, end)
+            );
+            assert_eq!(&content[start..end], ch.to_string());
+
+            let mut fixed = content.clone();
+            fixed.replace_range(finding.span.byte_start..finding.span.byte_end, "");
+            assert_eq!(fixed, "beforeafter");
+            assert!(check(&fixed).is_empty());
+        }
+    }
+
+    #[test]
+    fn multiple_bidi_chars_are_all_removed_deterministically() {
+        let content = "a\u{202E}b\u{2066}c\u{202C}d";
+        let findings = check(content);
+        assert_eq!(findings.len(), 3);
+        assert!(findings.iter().all(|f| matches!(&f.fix, Some(Fix::Delete))));
+
+        let mut fixed = content.to_owned();
+        for finding in findings.iter().rev() {
+            fixed.replace_range(finding.span.byte_start..finding.span.byte_end, "");
+        }
+        assert_eq!(fixed, "abcd");
+        assert!(check(&fixed).is_empty());
+    }
+}

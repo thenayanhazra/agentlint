@@ -40,13 +40,19 @@ pub fn run(paths: Vec<PathBuf>, treat_as: Option<TreatAs>) -> anyhow::Result<()>
         }
 
         // Atomic write
-        let tmp = path.with_extension("agentlint_tmp");
-        std::fs::write(&tmp, &content)?;
-        std::fs::rename(&tmp, path)?;
+        write_atomic(path, &content)?;
 
         println!("{}: fixed {} finding(s)", path.display(), applied);
     }
 
+    Ok(())
+}
+
+/// Atomically replace `path` with `content` via a sibling temporary file.
+pub(crate) fn write_atomic(path: &std::path::Path, content: &str) -> anyhow::Result<()> {
+    let tmp = path.with_extension("agentlint_tmp");
+    std::fs::write(&tmp, content)?;
+    std::fs::rename(&tmp, path)?;
     Ok(())
 }
 
