@@ -5,12 +5,13 @@ use agentlint_core::{
     config::Config,
     engine::{scan_file, ScanOptions},
     file_type::{FileType, TreatAs},
-    finding::Severity,
+    finding::{Finding, Severity},
     rule_registry::RuleRegistry,
     source_file::SourceFile,
 };
 use ignore::WalkBuilder;
 
+use super::fix::{apply_autofixes, write_atomic};
 use crate::output::{human, json_out, sarif, ScanResult};
 
 #[derive(Debug, Clone, clap::ValueEnum)]
@@ -29,6 +30,32 @@ pub struct CheckConfig {
     pub treat_as: Option<TreatAs>,
     pub config_path: Option<PathBuf>,
     pub no_ignore: bool,
+    pub fix: bool,
+}
+
+/// Scan one source, applying and persisting autofixes first when `fix` is set,
+/// then returning the findings that remain.
+fn scan_source(
+    source: &mut SourceFile,
+    registry: &RuleRegistry,
+    opts: &ScanOptions,
+    fix: bool,
+) -> anyhow::Result<Vec<Finding>> {
+    let mut findings = scan_file(source, registry, opts);
+    if !fix {
+        return Ok(findings);
+    }
+
+    let (fixed, applied) = apply_autofixes(&source.content, &findings);
+    if applied == 0 {
+        return Ok(findings);
+    }
+
+    write_atomic(&source.path, &fixed)?;
+    eprintln!("{}: fixed {} finding(s)", source.path.display(), applied);
+    *source = SourceFile::from_string(source.path.clone(), source.file_type.clone(), fixed);
+    findings = scan_file(source, registry, opts);
+    Ok(findings)
 }
 
 fn load_config(cfg: &CheckConfig) -> anyhow::Result<Config> {
@@ -67,6 +94,9 @@ pub fn run(cfg: CheckConfig) -> anyhow::Result<bool> {
     let mut files_scanned = 0usize;
 
     if cfg.stdin {
+        if cfg.fix {
+            anyhow::bail!("--fix cannot be used with --stdin");
+        }
         let mut content = String::new();
         std::io::stdin().read_to_string(&mut content)?;
         let path = PathBuf::from(cfg.filename.as_deref().unwrap_or("stdin"));
@@ -89,8 +119,8 @@ pub fn run(cfg: CheckConfig) -> anyhow::Result<bool> {
                     continue;
                 }
                 match SourceFile::read(path, cfg.treat_as) {
-                    Ok(source) if source.file_type != FileType::Unknown => {
-                        all_findings.extend(scan_file(&source, &registry, &opts));
+                    Ok(mut source) if source.file_type != FileType::Unknown => {
+                        all_findings.extend(scan_source(&mut source, &registry, &opts, cfg.fix)?);
                         files_scanned += 1;
                     }
                     Ok(_) => {} // Unknown file type, skip
@@ -102,9 +132,10 @@ pub fn run(cfg: CheckConfig) -> anyhow::Result<bool> {
                     cfg.treat_as,
                     &registry,
                     &opts,
+                    cfg.fix,
                     &mut all_findings,
                     &mut files_scanned,
-                );
+                )?;
             } else {
                 anyhow::bail!("unsupported path type: {}", path.display());
             }
@@ -134,9 +165,10 @@ fn scan_directory(
     treat_as: Option<TreatAs>,
     registry: &RuleRegistry,
     opts: &ScanOptions,
-    findings: &mut Vec<agentlint_core::finding::Finding>,
+    fix: bool,
+    findings: &mut Vec<Finding>,
     count: &mut usize,
-) {
+) -> anyhow::Result<()> {
     let walker = WalkBuilder::new(dir)
         .hidden(false)
         .git_ignore(true)
@@ -181,14 +213,16 @@ fn scan_directory(
         }
 
         match SourceFile::read(path, treat_as) {
-            Ok(source) if source.file_type != FileType::Unknown => {
-                findings.extend(scan_file(&source, registry, opts));
+            Ok(mut source) if source.file_type != FileType::Unknown => {
+                findings.extend(scan_source(&mut source, registry, opts, fix)?);
                 *count += 1;
             }
             Ok(_) => {}
             Err(e) => eprintln!("Warning: {e}"),
         }
     }
+
+    Ok(())
 }
 
 #[cfg(test)]
@@ -214,6 +248,7 @@ mod tests {
             treat_as: None,
             config_path: None,
             no_ignore: false,
+            fix: false,
         };
         let err = run(cfg).expect_err("expected error for nonexistent path");
         assert!(
@@ -285,7 +320,16 @@ mod tests {
         };
         let mut findings = Vec::new();
         let mut count = 0usize;
-        scan_directory(&dir, None, &registry, &opts, &mut findings, &mut count);
+        scan_directory(
+            &dir,
+            None,
+            &registry,
+            &opts,
+            false,
+            &mut findings,
+            &mut count,
+        )
+        .unwrap();
 
         let _ = std::fs::remove_dir_all(&dir);
 
@@ -347,6 +391,7 @@ allowlisted_domains = ["trusted.example"]
             treat_as: None,
             config_path: None,
             no_ignore: false,
+            fix: false,
         };
         let has_findings = run(cfg).expect("run should succeed");
         let _ = std::fs::remove_dir_all(&dir);

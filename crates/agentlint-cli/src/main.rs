@@ -55,6 +55,10 @@ enum Commands {
         /// Ignore inline agentlint-ignore suppression comments
         #[arg(long)]
         no_ignore: bool,
+
+        /// Apply safe autofixes to files in place before reporting
+        #[arg(long)]
+        fix: bool,
     },
 
     /// Explain a specific rule
@@ -112,6 +116,7 @@ fn run(cli: Cli) -> anyhow::Result<bool> {
             treat_as,
             config,
             no_ignore,
+            fix,
         } => {
             let min_severity = Severity::from_str(&severity).map_err(|e| anyhow::anyhow!(e))?;
             let treat_as = treat_as
@@ -129,6 +134,7 @@ fn run(cli: Cli) -> anyhow::Result<bool> {
                 treat_as,
                 config_path: config,
                 no_ignore,
+                fix,
             };
             commands::check::run(cfg)
         }

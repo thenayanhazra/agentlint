@@ -142,6 +142,7 @@ agentlint check --stdin --filename SKILL.md < SKILL.md
 
 # Auto-fix fixable findings
 agentlint fix SKILL.md
+agentlint scan --fix SKILL.md
 
 # Start stdio MCP server
 agentlint mcp
