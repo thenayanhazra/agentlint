@@ -36,8 +36,8 @@ Each finding links to a rule with an explanation (`agentlint explain AGT040`), a
 | File | Detection |
 |------|-----------|
 | `SKILL.md` | Skill files with YAML frontmatter |
-| `AGENTS.md`, `CLAUDE.md` | Project memory files |
-| `.cursorrules`, `.clinerules`, `.windsurfrules`, `.cursor/rules/*.mdc` | IDE agent rules |
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Project memory files |
+| `.cursorrules`, `.clinerules`, `.windsurfrules`, `.cursor/rules/*.mdc`, `.windsurf/rules/*.md`, `.clinerules/*.md` | IDE agent rules |
 | `.github/copilot-instructions.md` | GitHub Copilot instructions |
 | `claude_desktop_config.json`, `mcp.json`, `.claude/settings.json` | MCP & agent tool configs |
 | `*.md` with `--treat-as agent-instructions` | Generic instruction files |
@@ -80,7 +80,7 @@ brew install thenayanhazra/tap/agentlint
 
 ### pre-commit
 
-Add the native Rust hook from [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) to `.pre-commit-config.yaml` to automatically run `agentlint scan` on staged agent instructions (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.cursor/rules/*.mdc`, `.github/copilot-instructions.md`) and MCP configs (`mcp.json`, `claude_desktop_config.json`, `.claude/settings.json`):
+Add the native Rust hook from [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) to `.pre-commit-config.yaml` to automatically run `agentlint scan` on staged agent instructions (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.clinerules`, `.windsurfrules`, `.cursor/rules/*.mdc`, `.windsurf/rules/*.md`, `.clinerules/*.md`, `.github/copilot-instructions.md`) and MCP configs (`mcp.json`, `claude_desktop_config.json`, `.claude/settings.json`):
 
 ```yaml
 repos:
