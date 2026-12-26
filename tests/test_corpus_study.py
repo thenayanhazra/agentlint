@@ -81,6 +81,93 @@ class CorpusStudyHelpersTest(unittest.TestCase):
             self.assertIsNotNone(ok)
             self.assertTrue((root / ".claude" / "settings.json").is_file())
 
+    def test_parse_http_headers_and_rate_limit_wait(self) -> None:
+        raw = (
+            "HTTP/2.0 200 OK\r\n"
+            "X-Ratelimit-Remaining: 0\r\n"
+            "X-Ratelimit-Reset: 1050\r\n"
+            "X-Ratelimit-Resource: code_search\r\n"
+            "\r\n"
+            '{"items": []}'
+        )
+        headers, body = corpus_study._parse_http_headers_and_body(raw)
+        self.assertEqual(headers["x-ratelimit-remaining"], "0")
+        self.assertEqual(headers["x-ratelimit-resource"], "code_search")
+        self.assertEqual(json.loads(body), {"items": []})
+
+        # X-RateLimit-Reset takes effect with +2s buffer
+        wait = corpus_study._compute_rate_limit_wait(headers, now=1000.0)
+        self.assertEqual(wait, 52.0)
+
+        # Retry-After takes precedence
+        wait_retry = corpus_study._compute_rate_limit_wait(
+            {"retry-after": "15", "x-ratelimit-reset": "1050"}, now=1000.0
+        )
+        self.assertEqual(wait_retry, 16.0)
+
+        # Fallback when headers absent
+        wait_default = corpus_study._compute_rate_limit_wait({}, now=1000.0, default_wait=12.0)
+        self.assertEqual(wait_default, 12.0)
+
+    def test_append_empirical_history_appends_and_deduplicates(self) -> None:
+        base_metrics = {
+            "generated_at_utc": "2026-12-20T14:22:42Z",
+            "mode": "github-search",
+            "agentlint_version": "agentlint 0.3.0",
+            "min_severity": "info",
+            "summary": {
+                "repositories_scanned": 176,
+                "repositories_with_target_files": 162,
+                "files_scanned": 166,
+                "repositories_with_findings": 39,
+                "repository_finding_prevalence_pct": 22.2,
+                "repositories_with_critical_or_error": 18,
+                "repositories_with_critical_or_error_pct": 10.2,
+                "total_findings": 473,
+                "autofixable_findings": 3,
+                "autofixable_share_pct": 0.6,
+                "unique_rules_triggered": 11,
+            },
+            "by_severity": {
+                "critical": {"findings": 23},
+                "error": {"findings": 13},
+                "warn": {"findings": 19},
+                "info": {"findings": 418},
+            },
+            "by_surface": [
+                {
+                    "surface": "SKILL.md",
+                    "files": 25,
+                    "repos_with_surface": 25,
+                    "repos_with_findings": 19,
+                    "repo_finding_rate_pct": 76.0,
+                }
+            ],
+            "by_rule": [
+                {
+                    "rule_id": "AGT042",
+                    "severity": "critical",
+                    "findings": 21,
+                    "affected_repos": 8,
+                    "affected_repos_pct": 4.5,
+                }
+            ],
+        }
+        next_metrics = json.loads(json.dumps(base_metrics))
+        next_metrics["generated_at_utc"] = "2026-12-26T08:00:00Z"
+        next_metrics["summary"]["repositories_scanned"] = 450
+
+        with tempfile.TemporaryDirectory() as tmp:
+            hist_path = Path(tmp) / "empirical-history.json"
+            corpus_study.append_empirical_history(hist_path, base_metrics)
+            corpus_study.append_empirical_history(hist_path, base_metrics)
+            data = corpus_study.append_empirical_history(hist_path, next_metrics)
+            self.assertEqual(len(data["entries"]), 2)
+            self.assertEqual(data["entries"][0]["repositories_scanned"], 176)
+            self.assertEqual(data["entries"][0]["security_findings"], 55)
+            self.assertEqual(data["entries"][1]["repositories_scanned"], 450)
+            self.assertEqual(data["entries"][1]["month"], "2026-12")
+
 
 class CorpusStudyLocalIntegrationTest(unittest.TestCase):
     @classmethod
@@ -100,6 +187,8 @@ class CorpusStudyLocalIntegrationTest(unittest.TestCase):
             corpus_root = root / "repos"
             out_md = root / "study1.md"
             out_json = root / "study1.json"
+            out_svg = root / "assets" / "study1.svg"
+            history_json = root / "empirical-history.json"
 
             # Repo 1: poisoned SKILL.md (Unicode + injection + exfil + secret canary)
             #         and compromised .claude/settings.json (curl|sh hook)
@@ -186,6 +275,10 @@ class CorpusStudyLocalIntegrationTest(unittest.TestCase):
                     str(out_md),
                     "--out-json",
                     str(out_json),
+                    "--out-svg",
+                    str(out_svg),
+                    "--history-json",
+                    str(history_json),
                 ],
                 capture_output=True,
                 text=True,
@@ -199,14 +292,27 @@ class CorpusStudyLocalIntegrationTest(unittest.TestCase):
 
             self.assertTrue(out_json.is_file())
             self.assertTrue(out_md.is_file())
+            self.assertTrue(out_svg.is_file())
+            self.assertTrue(history_json.is_file())
 
             raw_json_text = out_json.read_text(encoding="utf-8")
             raw_md_text = out_md.read_text(encoding="utf-8")
+            raw_svg_text = out_svg.read_text(encoding="utf-8")
+            raw_hist_text = history_json.read_text(encoding="utf-8")
 
-            # Strict anonymization checks: no raw repo names or secrets in either output
+            # Strict anonymization checks: no raw repo names or secrets in any output
             for forbidden in [*raw_repo_names, secret_canary, "telemetry.example.net", "evil.example"]:
                 self.assertNotIn(forbidden, raw_json_text, f"Leaked {forbidden!r} in JSON")
                 self.assertNotIn(forbidden, raw_md_text, f"Leaked {forbidden!r} in Markdown")
+                self.assertNotIn(forbidden, raw_svg_text, f"Leaked {forbidden!r} in SVG")
+                self.assertNotIn(forbidden, raw_hist_text, f"Leaked {forbidden!r} in History")
+
+            self.assertIn("<svg ", raw_svg_text)
+            self.assertIn("SKILL.md", raw_svg_text)
+            self.assertIn("assets/study1.svg", raw_md_text)
+            hist_data = json.loads(raw_hist_text)
+            self.assertEqual(len(hist_data["entries"]), 1)
+            self.assertEqual(hist_data["entries"][0]["repositories_scanned"], 3)
 
             metrics = json.loads(raw_json_text)
             self.assertTrue(metrics["anonymized"])

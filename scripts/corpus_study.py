@@ -201,29 +201,111 @@ def parse_repo_list(path: Path, limit: int | None = None) -> list[str]:
     return repos
 
 
+_RESOURCE_RESET_UNTIL: dict[str, float] = {}
+
+
+def _parse_http_headers_and_body(raw_output: str) -> tuple[dict[str, str], str]:
+    """Split `gh api -i` output into lowercased HTTP headers and body text."""
+    if not raw_output.startswith("HTTP/"):
+        return {}, raw_output
+
+    for sep in ("\r\n\r\n", "\n\n"):
+        if sep in raw_output:
+            header_block, body = raw_output.split(sep, 1)
+            headers: dict[str, str] = {}
+            for line in header_block.splitlines()[1:]:
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    headers[k.strip().lower()] = v.strip()
+            return headers, body
+    return {}, raw_output
+
+
+def _compute_rate_limit_wait(
+    headers: dict[str, str],
+    *,
+    now: float | None = None,
+    default_wait: float = 10.0,
+    max_wait: float = 95.0,
+) -> float:
+    """Compute polite backoff seconds from GitHub rate-limit HTTP headers."""
+    current = time.time() if now is None else now
+
+    retry_after = headers.get("retry-after")
+    if retry_after:
+        try:
+            wait = float(retry_after)
+            if wait > 0:
+                return min(max_wait, wait + 1.0)
+        except ValueError:
+            pass
+
+    reset_raw = headers.get("x-ratelimit-reset")
+    if reset_raw:
+        try:
+            reset_ts = float(reset_raw)
+            delta = reset_ts - current + 2.0
+            if delta > 0:
+                return min(max_wait, delta)
+        except ValueError:
+            pass
+
+    return min(max_wait, default_wait)
+
+
+def _endpoint_resource(endpoint: str) -> str:
+    if endpoint.startswith("search/code"):
+        return "code_search"
+    if endpoint.startswith("search/"):
+        return "search"
+    return "core"
+
+
 def _gh_api_json(
     endpoint: str,
     *,
     delay: float = 0.0,
-    max_retries: int = 4,
+    max_retries: int = 5,
 ) -> dict[str, Any] | list[Any]:
-    """Invoke `gh api` with polite rate-limit retries and return parsed JSON."""
-    if delay > 0:
+    """Invoke `gh api -i` with header-aware rate-limit handling and return parsed JSON."""
+    resource = _endpoint_resource(endpoint)
+    reset_until = _RESOURCE_RESET_UNTIL.get(resource, 0.0)
+    now = time.time()
+    if reset_until > now:
+        wait_s = min(95.0, reset_until - now)
+        print(
+            f"[rate-limit] Waiting {wait_s:.1f}s for {resource} quota reset before {endpoint}",
+            file=sys.stderr,
+        )
+        time.sleep(wait_s)
+    elif delay > 0:
         time.sleep(delay)
 
-    backoff = 2.0
+    backoff = 5.0
     last_err = ""
     for attempt in range(max_retries):
         proc = subprocess.run(
-            ["gh", "api", endpoint],
+            ["gh", "api", "-i", endpoint],
             capture_output=True,
             text=True,
             check=False,
         )
-        if proc.returncode == 0:
-            return json.loads(proc.stdout)
+        headers, body = _parse_http_headers_and_body(proc.stdout)
+        hdr_resource = headers.get("x-ratelimit-resource", resource)
 
-        last_err = proc.stderr.strip() or proc.stdout.strip()
+        if proc.returncode == 0:
+            remaining_raw = headers.get("x-ratelimit-remaining")
+            if remaining_raw is not None:
+                try:
+                    remaining = int(remaining_raw)
+                except ValueError:
+                    remaining = 1
+                if remaining <= 0:
+                    wait_s = _compute_rate_limit_wait(headers, default_wait=15.0)
+                    _RESOURCE_RESET_UNTIL[hdr_resource] = time.time() + wait_s
+            return json.loads(body)
+
+        last_err = proc.stderr.strip() or body.strip() or proc.stdout.strip()
         lower = last_err.lower()
         is_rate_limit = (
             "rate limit" in lower
@@ -231,11 +313,14 @@ def _gh_api_json(
             or "429" in lower
             or "secondary rate" in lower
             or "abuse detection" in lower
+            or headers.get("x-ratelimit-remaining") == "0"
+            or "retry-after" in headers
         )
         if is_rate_limit and attempt + 1 < max_retries:
-            wait_s = min(60.0, backoff * (2**attempt))
+            default_wait = min(90.0, backoff * (2**attempt))
+            wait_s = _compute_rate_limit_wait(headers, default_wait=default_wait)
             print(
-                f"[rate-limit] Backing off {wait_s:.1f}s for {endpoint}",
+                f"[rate-limit] Backing off {wait_s:.1f}s for {endpoint} (attempt {attempt + 1}/{max_retries})",
                 file=sys.stderr,
             )
             time.sleep(wait_s)
@@ -254,7 +339,12 @@ def discover_github_repos(
     discovered: dict[str, set[str]] = {}
     num_surfaces = max(1, len(GITHUB_SEARCH_QUERIES))
     per_surface_quota = max(1, (limit + num_surfaces - 1) // num_surfaces)
-    per_query_pages = max(1, min(3, (per_surface_quota + 29) // 30 + 1))
+    per_page = 100
+    per_query_pages = max(1, min(4, (per_surface_quota + per_page - 1) // per_page + 1))
+
+    # Cache overflow candidates from already-fetched search pages so smaller surfaces
+    # can spill over into richer surfaces without extra GitHub Search API requests.
+    overflow_by_surface: dict[str, list[tuple[str, str]]] = defaultdict(list)
 
     for surface, query in GITHUB_SEARCH_QUERIES:
         if len(discovered) >= limit:
@@ -264,7 +354,7 @@ def discover_github_repos(
         for page in range(1, per_query_pages + 1):
             if len(discovered) >= limit or added_for_surface >= per_surface_quota:
                 break
-            endpoint = f"search/code?q={encoded_q}&per_page=30&page={page}"
+            endpoint = f"search/code?q={encoded_q}&per_page={per_page}&page={page}"
             try:
                 payload = _gh_api_json(endpoint, delay=search_delay)
             except RuntimeError as exc:
@@ -288,15 +378,43 @@ def discover_github_repos(
                     continue
                 if not is_target_agent_path(file_path):
                     continue
-                if full_name not in discovered:
-                    if len(discovered) >= limit or added_for_surface >= per_surface_quota:
-                        continue
-                    discovered[full_name] = set()
+                if full_name in discovered:
+                    discovered[full_name].add(file_path)
+                    continue
+                if len(discovered) < limit and added_for_surface < per_surface_quota:
+                    discovered[full_name] = {file_path}
                     added_for_surface += 1
-                discovered[full_name].add(file_path)
+                else:
+                    overflow_by_surface[surface].append((full_name, file_path))
 
-            if len(items) < 30:
+            if len(items) < per_page:
                 break
+
+    # Round-robin spillover from cached candidates if sparse surfaces left room under `limit`.
+    if len(discovered) < limit and overflow_by_surface:
+        surface_queues = {
+            surface: list(pairs) for surface, pairs in overflow_by_surface.items() if pairs
+        }
+        while len(discovered) < limit and surface_queues:
+            empty_surfaces: list[str] = []
+            for surface, queue in list(surface_queues.items()):
+                if len(discovered) >= limit:
+                    break
+                added = False
+                while queue:
+                    full_name, file_path = queue.pop(0)
+                    if full_name in discovered:
+                        discovered[full_name].add(file_path)
+                        continue
+                    discovered[full_name] = {file_path}
+                    added = True
+                    break
+                if not queue and not added:
+                    empty_surfaces.append(surface)
+                elif not queue:
+                    empty_surfaces.append(surface)
+            for surface in empty_surfaces:
+                surface_queues.pop(surface, None)
 
     return discovered
 
@@ -772,9 +890,219 @@ def aggregate_study_metrics(
     }
 
 
-def render_markdown_report(metrics: dict[str, Any]) -> str:
+def _xml_escape(text: str) -> str:
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def build_history_entry(metrics: dict[str, Any]) -> dict[str, Any]:
+    """Build a compact longitudinal summary row for docs/empirical-history.json."""
+    s = metrics["summary"]
+    by_sev = metrics["by_severity"]
+    security_findings = (
+        by_sev["critical"]["findings"]
+        + by_sev["error"]["findings"]
+        + by_sev["warn"]["findings"]
+    )
+    info_findings = by_sev["info"]["findings"]
+    generated_at = str(metrics.get("generated_at_utc", ""))
+    month = generated_at[:7] if len(generated_at) >= 7 else datetime.now(UTC).strftime("%Y-%m")
+
+    return {
+        "generated_at_utc": generated_at,
+        "month": month,
+        "mode": metrics.get("mode", "github-search"),
+        "agentlint_version": metrics.get("agentlint_version", "unknown"),
+        "min_severity": metrics.get("min_severity", "info"),
+        "repositories_scanned": s["repositories_scanned"],
+        "repositories_with_target_files": s["repositories_with_target_files"],
+        "files_scanned": s["files_scanned"],
+        "repositories_with_findings": s["repositories_with_findings"],
+        "repository_finding_prevalence_pct": s["repository_finding_prevalence_pct"],
+        "repositories_with_critical_or_error": s["repositories_with_critical_or_error"],
+        "repositories_with_critical_or_error_pct": s["repositories_with_critical_or_error_pct"],
+        "total_findings": s["total_findings"],
+        "security_findings": security_findings,
+        "info_findings": info_findings,
+        "autofixable_findings": s["autofixable_findings"],
+        "autofixable_share_pct": s["autofixable_share_pct"],
+        "unique_rules_triggered": s["unique_rules_triggered"],
+        "by_surface": {
+            row["surface"]: {
+                "files": row["files"],
+                "repos_with_surface": row["repos_with_surface"],
+                "repos_with_findings": row["repos_with_findings"],
+                "repo_finding_rate_pct": row["repo_finding_rate_pct"],
+            }
+            for row in metrics.get("by_surface", [])
+        },
+        "top_rules": [
+            {
+                "rule_id": row["rule_id"],
+                "severity": row["severity"],
+                "findings": row["findings"],
+                "affected_repos": row["affected_repos"],
+                "affected_repos_pct": row["affected_repos_pct"],
+            }
+            for row in metrics.get("by_rule", [])[:10]
+        ],
+    }
+
+
+def append_empirical_history(history_path: Path, metrics: dict[str, Any]) -> dict[str, Any]:
+    """Append a summary entry to a longitudinal empirical-history.json file."""
+    existing_entries: list[dict[str, Any]] = []
+    if history_path.is_file():
+        loaded = json.loads(history_path.read_text(encoding="utf-8"))
+        if isinstance(loaded, dict) and isinstance(loaded.get("entries"), list):
+            existing_entries = list(loaded["entries"])
+        elif isinstance(loaded, list):
+            existing_entries = list(loaded)
+
+    entry = build_history_entry(metrics)
+    existing_entries = [
+        row
+        for row in existing_entries
+        if row.get("generated_at_utc") != entry["generated_at_utc"]
+    ]
+    existing_entries.append(entry)
+    existing_entries.sort(key=lambda row: str(row.get("generated_at_utc", "")))
+
+    payload = {
+        "schema_version": SCHEMA_VERSION,
+        "entries": existing_entries,
+    }
+    history_path.parent.mkdir(parents=True, exist_ok=True)
+    history_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return payload
+
+
+def render_svg_chart(metrics: dict[str, Any]) -> str:
+    """Render an anonymized SVG bar chart of finding rates by agent surface."""
+    s = metrics["summary"]
+    by_sev = metrics["by_severity"]
+    security_findings = (
+        by_sev["critical"]["findings"]
+        + by_sev["error"]["findings"]
+        + by_sev["warn"]["findings"]
+    )
+    info_findings = by_sev["info"]["findings"]
+
+    generated_at = str(metrics.get("generated_at_utc", ""))
+    month_label = generated_at[:7] if len(generated_at) >= 7 else "2026-12"
+    try:
+        dt = datetime.strptime(month_label, "%Y-%m")
+        month_pretty = dt.strftime("%b %Y").upper()
+    except ValueError:
+        month_pretty = month_label.upper()
+
+    rows = sorted(
+        [r for r in metrics.get("by_surface", []) if r.get("repos_with_surface", 0) > 0],
+        key=lambda r: (-r["repo_finding_rate_pct"], -r["repos_with_surface"], r["surface"]),
+    )
+    row_height = 34
+    base_y = 203
+    height = max(320, base_y + len(rows) * row_height + 28)
+
+    version_text = _xml_escape(str(metrics.get("agentlint_version", "agentlint")).upper())
+    repos_n = s["repositories_scanned"]
+    flagged_n = s["repositories_with_findings"]
+    flagged_pct = s["repository_finding_prevalence_pct"]
+    crit_err_n = s["repositories_with_critical_or_error"]
+    crit_err_pct = s["repositories_with_critical_or_error_pct"]
+
+    svg_lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 {height}" width="920" height="{height}" role="img" aria-label="Empirical Study 1: Public AI Agent Config Finding Rates across {repos_n} Repositories">',
+        "  <defs>",
+        '    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">',
+        '      <stop offset="0%" stop-color="#0b1120"/>',
+        '      <stop offset="100%" stop-color="#111827"/>',
+        "    </linearGradient>",
+        '    <linearGradient id="barHi" x1="0" y1="0" x2="1" y2="0">',
+        '      <stop offset="0%" stop-color="#f43f5e"/>',
+        '      <stop offset="100%" stop-color="#fb7185"/>',
+        "    </linearGradient>",
+        '    <linearGradient id="barMed" x1="0" y1="0" x2="1" y2="0">',
+        '      <stop offset="0%" stop-color="#38bdf8"/>',
+        '      <stop offset="100%" stop-color="#818cf8"/>',
+        "    </linearGradient>",
+        "  </defs>",
+        "",
+        f'  <rect width="920" height="{height}" rx="14" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>',
+        "",
+        "  <!-- Header -->",
+        f'  <text x="36" y="42" fill="#38bdf8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">{version_text} · EMPIRICAL STUDY 1 ({_xml_escape(month_pretty)})</text>',
+        f'  <text x="36" y="72" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="23" font-weight="800">Finding Rate by AI Agent Configuration Surface (n = {repos_n} public repos)</text>',
+        f'  <text x="36" y="96" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">Stratified scan across {len(rows)} surfaces · {flagged_pct:.1f}% flagged (≥1 finding) · {crit_err_pct:.1f}% had Critical or Error findings · Anonymized</text>',
+        "",
+        "  <!-- KPI strip -->",
+        '  <g font-family="ui-sans-serif, system-ui, -apple-system, sans-serif">',
+        '    <rect x="36" y="114" width="196" height="62" rx="10" fill="#0f172a" stroke="#1e293b"/>',
+        '    <text x="52" y="138" fill="#94a3b8" font-size="11.5" font-weight="600">REPOS SCANNED</text>',
+        f'    <text x="52" y="164" fill="#f8fafc" font-size="22" font-weight="800">{repos_n}</text>',
+        "",
+        '    <rect x="248" y="114" width="206" height="62" rx="10" fill="#0f172a" stroke="#1e293b"/>',
+        '    <text x="264" y="138" fill="#94a3b8" font-size="11.5" font-weight="600">REPOS WITH ≥1 FINDING</text>',
+        f'    <text x="264" y="164" fill="#38bdf8" font-size="22" font-weight="800">{flagged_n} ({flagged_pct:.1f}%)</text>',
+        "",
+        '    <rect x="470" y="114" width="206" height="62" rx="10" fill="#0f172a" stroke="#1e293b"/>',
+        '    <text x="486" y="138" fill="#94a3b8" font-size="11.5" font-weight="600">CRITICAL / ERROR REPOS</text>',
+        f'    <text x="486" y="164" fill="#f43f5e" font-size="22" font-weight="800">{crit_err_n} ({crit_err_pct:.1f}%)</text>',
+        "",
+        '    <rect x="692" y="114" width="192" height="62" rx="10" fill="#0f172a" stroke="#1e293b"/>',
+        '    <text x="708" y="138" fill="#94a3b8" font-size="11.5" font-weight="600">SECURITY FINDINGS</text>',
+        f'    <text x="708" y="164" fill="#f59e0b" font-size="22" font-weight="800">{security_findings} <tspan font-size="12" fill="#94a3b8" font-weight="500">(+{info_findings} info)</tspan></text>',
+        "  </g>",
+        "",
+        "  <!-- Horizontal bars (max width 470px = 100%) -->",
+        '  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">',
+    ]
+
+    for idx, row in enumerate(rows):
+        y = base_y + idx * row_height
+        rate = float(row["repo_finding_rate_pct"])
+        bar_w = max(0, min(470, round((rate / 100.0) * 470)))
+        is_hi = rate >= 40.0
+        label_fill = "#f8fafc" if is_hi else "#e2e8f0"
+        val_fill = "#fda4af" if is_hi else "#cbd5e1"
+        bar_fill = "url(#barHi)" if is_hi else "url(#barMed)"
+        weight = ' font-weight="600"' if is_hi else ""
+        val_weight = ' font-weight="700"' if is_hi else ""
+        surface_esc = _xml_escape(str(row["surface"]))
+        flagged_r = row["repos_with_findings"]
+        present_r = row["repos_with_surface"]
+        svg_lines.extend(
+            [
+                f'    <text x="36" y="{y + 15}" fill="{label_fill}"{weight}>{surface_esc}</text>',
+                f'    <rect x="300" y="{y}" width="470" height="22" rx="5" fill="#1e293b"/>',
+                f'    <rect x="300" y="{y}" width="{bar_w}" height="22" rx="5" fill="{bar_fill}"/>',
+                f'    <text x="782" y="{y + 16}" fill="{val_fill}"{val_weight}>{rate:.1f}% ({flagged_r}/{present_r})</text>',
+            ]
+        )
+
+    svg_lines.extend(["  </g>", "</svg>", ""])
+    return "\n".join(svg_lines)
+
+
+def render_markdown_report(
+    metrics: dict[str, Any],
+    *,
+    svg_rel_path: str | None = None,
+) -> str:
     """Render a publication-ready Markdown empirical study report."""
     s = metrics["summary"]
+    by_sev = metrics["by_severity"]
+    security_findings = (
+        by_sev["critical"]["findings"]
+        + by_sev["error"]["findings"]
+        + by_sev["warn"]["findings"]
+    )
+    info_findings = by_sev["info"]["findings"]
+
     lines: list[str] = [
         "# Empirical Study 1: Security Hygiene of Public AI Agent Configuration Files",
         "",
@@ -801,9 +1129,54 @@ def render_markdown_report(metrics: dict[str, Any]) -> str:
         f"| Unique rules triggered | {s['unique_rules_triggered']} |",
         f"| Automatically fixable findings | {s['autofixable_findings']} ({s['autofixable_share_pct']:.1f}%) |",
         "",
-        "## Dataset Breakdown by File Surface",
-        "",
     ]
+
+    if svg_rel_path:
+        lines.extend(
+            [
+                f"![Empirical Study 1 Finding Rate by Surface]({svg_rel_path})",
+                "",
+            ]
+        )
+
+    if metrics["by_surface"] and s["repositories_scanned"] > 0:
+        ranked_surfaces = sorted(
+            [r for r in metrics["by_surface"] if r["repos_with_surface"] > 0],
+            key=lambda r: (-r["repo_finding_rate_pct"], -r["repos_with_surface"]),
+        )
+        top_surface = ranked_surfaces[0]
+        lines.extend(
+            [
+                "### Key Findings & Signal-vs-Noise Interpretation",
+                "",
+                f"1. **Highest-flagged surface (`{top_surface['surface']}` at {top_surface['repo_finding_rate_pct']:.1f}%):** "
+                f"**{top_surface['repos_with_findings']} of {top_surface['repos_with_surface']}** repositories with "
+                f"`{top_surface['surface']}` triggered at least one rule ({top_surface['findings']} total findings).",
+                f"2. **{s['repositories_with_critical_or_error_pct']:.1f}% of repositories triggered Critical or Error security rules:** "
+                f"Separating security-impacting signals (`critical`, `error`, `warn` — **{security_findings} findings**) "
+                f"from informational hygiene (`info` — **{info_findings} findings**), "
+                f"**{s['repositories_with_critical_or_error']} of {s['repositories_scanned']} repositories "
+                f"({s['repositories_with_critical_or_error_pct']:.1f}%)** contained high-severity patterns.",
+            ]
+        )
+        agt006 = next((r for r in metrics["by_rule"] if r["rule_id"] == "AGT006"), None)
+        if agt006 and s["total_findings"] > 0:
+            agt006_share = round((agt006["findings"] / s["total_findings"]) * 100, 1)
+            lines.append(
+                f"3. **Honest noise calibration (`AGT006`):** `AGT006` (*Mixed Unicode scripts in identifier*, `info`) "
+                f"accounted for **{agt006_share:.1f}% of raw findings ({agt006['findings']}/{s['total_findings']})**, "
+                "largely driven by multilingual documentation mixing Latin identifiers with non-Latin prose. "
+                "Teams adopting `agentlint` in CI should gate PRs on `--severity warn` or `--severity error` "
+                "while treating `info` rules as advisory hygiene."
+            )
+        lines.append("")
+
+    lines.extend(
+        [
+            "## Dataset Breakdown by File Surface",
+            "",
+        ]
+    )
 
     if metrics["by_surface"]:
         lines.extend(
@@ -979,6 +1352,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Output path for the anonymized structured metrics JSON.",
     )
+    parser.add_argument(
+        "--out-svg",
+        type=Path,
+        help="Optional output path for the SVG summary chart.",
+    )
+    parser.add_argument(
+        "--history-json",
+        type=Path,
+        help="Optional path to docs/empirical-history.json to append a longitudinal summary row.",
+    )
     return parser
 
 
@@ -1028,7 +1411,20 @@ def main(argv: list[str] | None = None) -> int:
         min_severity=args.severity,
         anonymized=True,
     )
-    markdown = render_markdown_report(metrics)
+
+    svg_rel_path: str | None = None
+    if args.out_svg is not None:
+        args.out_svg.parent.mkdir(parents=True, exist_ok=True)
+        args.out_svg.write_text(render_svg_chart(metrics), encoding="utf-8")
+        if args.out_md is not None:
+            try:
+                svg_rel_path = os.path.relpath(
+                    args.out_svg.resolve(), args.out_md.resolve().parent
+                ).replace("\\", "/")
+            except ValueError:
+                svg_rel_path = args.out_svg.as_posix()
+
+    markdown = render_markdown_report(metrics, svg_rel_path=svg_rel_path)
 
     if args.out_json is not None:
         args.out_json.parent.mkdir(parents=True, exist_ok=True)
@@ -1037,6 +1433,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.out_md is not None:
         args.out_md.parent.mkdir(parents=True, exist_ok=True)
         args.out_md.write_text(markdown, encoding="utf-8")
+
+    if args.history_json is not None:
+        append_empirical_history(args.history_json, metrics)
 
     if args.out_md is None and args.out_json is None:
         print(markdown)

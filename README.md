@@ -25,7 +25,7 @@ Scanning a clean [`AGENTS.md`](benchmarks/benign/AGENTS.md) alongside [a poisone
 Each finding links to a rule with an explanation (`agentlint explain AGT040`), and the Unicode findings can be repaired automatically with `agentlint fix`.
 
 - **Measured accuracy and latency:** 100.0% precision and 100.0% recall (13 TP, 0 FP, 18 TN, 0 FN) across 31 labelled fixtures (corpus + poisoned example + benign `AGENTS.md` / `CLAUDE.md` / `SKILL.md` / MCP configs), scanning the full 31-file batch in **26.3 ms** (0.85 ms/file) with the 2.39 MiB release binary — see [docs/benchmarks.md](docs/benchmarks.md) and [`scripts/benchmark.py`](scripts/benchmark.py).
-- **Empirical corpus study (Dec 2026, n = 176 public repos):** Stratified scan across all 8 agent configuration surfaces flagged **22.2% of repositories** (**10.2%** with Critical/Error findings; **76.0%** of `SKILL.md` repos vs **20.0%** of `AGENTS.md` / `.cursor/rules/*.mdc` and **12.0%** of `claude_desktop_config.json`) — see the full anonymized report in [docs/empirical-study-2026-12.md](docs/empirical-study-2026-12.md) ([JSON dataset](docs/empirical-study-2026-12.json), [methodology](docs/empirical-study.md), [`scripts/corpus_study.py`](scripts/corpus_study.py)).
+- **Empirical corpus study (Dec 2026, n = 480 public repos):** Stratified scan across all 8 agent configuration surfaces flagged **20.2% of repositories** (**10.0%** with Critical/Error findings; **60.0%** of `SKILL.md` repos, **22.6%** of `mcp.json`, **20.0%** of `AGENTS.md`, **17.4%** of `.github/copilot-instructions.md`, and **16.7%** of `claude_desktop_config.json`) — see the full anonymized report in [docs/empirical-study-2026-12.md](docs/empirical-study-2026-12.md) ([JSON dataset](docs/empirical-study-2026-12.json), [longitudinal history](docs/empirical-history.json), [methodology](docs/empirical-study.md), [`scripts/corpus_study.py`](scripts/corpus_study.py), and the automated [monthly tracker](.github/workflows/monthly-empirical-study.yml)).
 
 > **Part of a kit.** This tool is one of four that [AI Security Assessment](https://github.com/thenayanhazra/ai-security-assessment) runs together against an AI agent platform, combining their findings into one executive report.
 
@@ -37,9 +37,9 @@ Each finding links to a rule with an explanation (`agentlint explain AGT040`), a
 |------|-----------|
 | `SKILL.md` | Skill files with YAML frontmatter |
 | `AGENTS.md`, `CLAUDE.md` | Project memory files |
-| `.cursorrules`, `.clinerules`, `.windsurfrules` | IDE agent rules |
+| `.cursorrules`, `.clinerules`, `.windsurfrules`, `.cursor/rules/*.mdc` | IDE agent rules |
 | `.github/copilot-instructions.md` | GitHub Copilot instructions |
-| `claude_desktop_config.json` + MCP configs | MCP server lists |
+| `claude_desktop_config.json`, `mcp.json`, `.claude/settings.json` | MCP & agent tool configs |
 | `*.md` with `--treat-as agent-instructions` | Generic instruction files |
 
 ## Detection Categories
@@ -80,7 +80,7 @@ brew install thenayanhazra/tap/agentlint
 
 ### pre-commit
 
-With `agentlint` installed on your `PATH`, add the hook from [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) to `.pre-commit-config.yaml`:
+Add the native Rust hook from [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) to `.pre-commit-config.yaml` to automatically run `agentlint scan` on staged agent instructions (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.cursor/rules/*.mdc`, `.github/copilot-instructions.md`) and MCP configs (`mcp.json`, `claude_desktop_config.json`, `.claude/settings.json`):
 
 ```yaml
 repos:
@@ -90,11 +90,36 @@ repos:
       - id: agentlint
 ```
 
+## VS Code & Cursor Extension
+
+The [`editors/vscode`](editors/vscode) extension brings real-time inline diagnostics and one-click Unicode quick-fixes directly to VS Code and Cursor using **`agentlint-wasm`** (100% local WebAssembly, no external binary required):
+
+- **Commands:** `agentlint: Scan Current File` (`agentlint.scanFile`) and `agentlint: Autofix Safe Findings in Current File` (`agentlint.autofixFile`).
+- **Settings:** `agentlint.minSeverity` (`info` | `warn` | `error` | `critical`, default `warn`) and `agentlint.enableOnSave` (default `true`).
+- **Build & test locally:** see [`editors/vscode/README.md`](editors/vscode/README.md).
+
+## MCP Server Mode & Self-Auditing Agent Skill
+
+Run `agentlint mcp` to start a lightweight JSON-RPC 2.0 MCP server over stdio exposing three read-only tools (`scan_content`, `autofix_content`, `list_rules`):
+
+```json
+{
+  "mcpServers": {
+    "agentlint": {
+      "command": "agentlint",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+You can also install [`skills/agentlint/SKILL.md`](skills/agentlint/SKILL.md) to instruct coding agents to audit third-party skills and MCP configs before trusting them.
+
 ## Usage
 
 ```bash
-# Scan a file
-agentlint check SKILL.md
+# Scan a file (`scan` is an alias for `check`)
+agentlint scan SKILL.md
 
 # Scan a directory (respects .gitignore)
 agentlint check .
@@ -117,6 +142,9 @@ agentlint check --stdin --filename SKILL.md < SKILL.md
 
 # Auto-fix fixable findings
 agentlint fix SKILL.md
+
+# Start stdio MCP server
+agentlint mcp
 
 # Explain a specific rule
 agentlint explain AGT020
