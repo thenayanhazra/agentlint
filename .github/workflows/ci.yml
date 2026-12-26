@@ -78,10 +78,11 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - name: Build release binary
         run: cargo build --release -p agentlint-cli
-      - name: Self-scan README (must be zero findings)
+      - name: Self-scan README and self-auditing SKILL.md (must be zero findings)
         run: |
           ./target/release/agentlint check README.md --treat-as agent-instructions --severity info
-          echo "Self-scan passed: zero findings on README.md"
+          ./target/release/agentlint scan skills/agentlint/SKILL.md --severity info
+          echo "Self-scan passed: zero findings on README.md and skills/agentlint/SKILL.md"
 
   sarif-validate:
     name: SARIF Output Validation
@@ -104,3 +105,49 @@ jobs:
         run: pip install sarif-tools
       - name: Validate SARIF
         run: sarif summary /tmp/agentlint.sarif
+
+  vscode-extension:
+    name: VS Code Extension (WASM + Node.js Tests)
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: editors/vscode/package-lock.json
+      - name: Build agentlint-wasm (release, wasm32-unknown-unknown)
+        run: cargo build -p agentlint-wasm --target wasm32-unknown-unknown --release
+      - name: Install matching wasm-bindgen-cli
+        run: |
+          WB_VER=$(cargo metadata --format-version 1 | jq -r '.packages[] | select(.name == "wasm-bindgen") | .version' | head -n 1)
+          if [ -z "$WB_VER" ]; then
+            echo "ERROR: Could not determine wasm-bindgen version from cargo metadata"
+            exit 1
+          fi
+          URL="https://github.com/wasm-bindgen/wasm-bindgen/releases/download/${WB_VER}/wasm-bindgen-${WB_VER}-x86_64-unknown-linux-musl.tar.gz"
+          if curl -fsSL "$URL" -o /tmp/wasm-bindgen.tar.gz; then
+            tar -xzf /tmp/wasm-bindgen.tar.gz -C /tmp
+            install -m 0755 "/tmp/wasm-bindgen-${WB_VER}-x86_64-unknown-linux-musl/wasm-bindgen" "$HOME/.cargo/bin/wasm-bindgen"
+          else
+            cargo install --locked wasm-bindgen-cli --version "$WB_VER"
+          fi
+          wasm-bindgen --version
+      - name: Generate Node.js WASM bindings
+        run: |
+          mkdir -p editors/vscode/pkg
+          wasm-bindgen \
+            --target nodejs \
+            --out-dir editors/vscode/pkg \
+            target/wasm32-unknown-unknown/release/agentlint_wasm.wasm
+      - name: Install, compile, and test VS Code extension
+        working-directory: editors/vscode
+        run: |
+          npm ci
+          npm run compile
+          npm test

@@ -1,0 +1,96 @@
+{
+  "name": "agentlint",
+  "displayName": "agentlint — AI Agent Security Linter",
+  "description": "Real-time static security analyzer for SKILL.md, AGENTS.md, CLAUDE.md, Cursor rules, and MCP configs powered by WebAssembly.",
+  "version": "0.3.0",
+  "publisher": "thenayanhazra",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thenayanhazra/agentlint"
+  },
+  "homepage": "https://github.com/thenayanhazra/agentlint#readme",
+  "bugs": {
+    "url": "https://github.com/thenayanhazra/agentlint/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Security"
+  ],
+  "keywords": [
+    "agentlint",
+    "ai",
+    "security",
+    "prompt-injection",
+    "mcp",
+    "cursor",
+    "claude",
+    "copilot",
+    "linter"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "workspaceContains:**/SKILL.md",
+    "workspaceContains:**/AGENTS.md",
+    "workspaceContains:**/CLAUDE.md",
+    "workspaceContains:**/.cursorrules",
+    "workspaceContains:**/.cursor/rules/*.mdc",
+    "workspaceContains:**/.github/copilot-instructions.md",
+    "workspaceContains:**/mcp.json",
+    "workspaceContains:**/claude_desktop_config.json",
+    "workspaceContains:**/.claude/settings.json",
+    "onCommand:agentlint.scanFile",
+    "onCommand:agentlint.autofixFile"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentlint.scanFile",
+        "title": "agentlint: Scan Current File"
+      },
+      {
+        "command": "agentlint.autofixFile",
+        "title": "agentlint: Autofix Safe Findings in Current File"
+      }
+    ],
+    "configuration": {
+      "title": "agentlint",
+      "properties": {
+        "agentlint.minSeverity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warn",
+            "error",
+            "critical"
+          ],
+          "default": "warn",
+          "description": "Minimum severity level reported as editor diagnostics."
+        },
+        "agentlint.enableOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan supported AI agent instruction and MCP configuration files on open and save."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run build:wasm && npm run compile",
+    "test": "npm run compile && node --test dist/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.0"
+  }
+}

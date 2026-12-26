@@ -1,0 +1,89 @@
+name: Monthly Empirical Study Tracker
+
+on:
+  schedule:
+    # Run on the 1st of every month at 06:00 UTC
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum number of public repositories to scan"
+        required: false
+        default: "450"
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: monthly-empirical-study
+  cancel-in-progress: false
+
+jobs:
+  empirical-study:
+    name: Run Longitudinal Corpus Study
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Build release agentlint binary
+        run: cargo build --release -p agentlint-cli
+
+      - name: Run anonymized empirical corpus study
+        id: study
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MONTH=$(date -u +%Y-%m)
+          LIMIT="${{ inputs.limit || '450' }}"
+          echo "month=${MONTH}" >> "$GITHUB_OUTPUT"
+          python3 scripts/corpus_study.py \
+            --github-search \
+            --limit "${LIMIT}" \
+            --delay 3.0 \
+            --fetch-delay 0.2 \
+            --agentlint-bin ./target/release/agentlint \
+            --out-md "docs/empirical-study-${MONTH}.md" \
+            --out-json "docs/empirical-study-${MONTH}.json" \
+            --out-svg "docs/assets/empirical-study-${MONTH}.svg" \
+            --history-json "docs/empirical-history.json"
+
+      - name: Upload empirical study artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: empirical-study-${{ steps.study.outputs.month }}
+          path: |
+            docs/empirical-study-${{ steps.study.outputs.month }}.md
+            docs/empirical-study-${{ steps.study.outputs.month }}.json
+            docs/assets/empirical-study-${{ steps.study.outputs.month }}.svg
+            docs/empirical-history.json
+
+      - name: Open Pull Request with updated monthly study
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          commit-message: "docs(study): monthly empirical corpus study (${{ steps.study.outputs.month }})"
+          branch: "chore/empirical-study-${{ steps.study.outputs.month }}"
+          delete-branch: true
+          title: "docs(study): monthly empirical corpus study (${{ steps.study.outputs.month }})"
+          body: |
+            Automated monthly longitudinal run of [`scripts/corpus_study.py`](scripts/corpus_study.py).
+
+            ### Artifacts Updated
+            - `docs/empirical-study-${{ steps.study.outputs.month }}.md`
+            - `docs/empirical-study-${{ steps.study.outputs.month }}.json`
+            - `docs/assets/empirical-study-${{ steps.study.outputs.month }}.svg`
+            - `docs/empirical-history.json`
+
+            All repository identifiers and raw payloads are anonymized by default.
+          labels: |
+            documentation
+            automated

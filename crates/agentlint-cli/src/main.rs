@@ -23,6 +23,7 @@ struct Cli {
 #[derive(Subcommand)]
 enum Commands {
     /// Scan files for agent security issues
+    #[command(visible_alias = "scan")]
     Check {
         /// Paths to scan (files or directories)
         paths: Vec<PathBuf>,
@@ -75,6 +76,9 @@ enum Commands {
         #[arg(long)]
         treat_as: Option<String>,
     },
+
+    /// Run a stdio JSON-RPC 2.0 MCP server exposing read-only scanning tools
+    Mcp,
 }
 
 fn main() {
@@ -146,6 +150,11 @@ fn run(cli: Cli) -> anyhow::Result<bool> {
                 .transpose()
                 .map_err(|e| anyhow::anyhow!(e))?;
             commands::fix::run(paths, treat_as)?;
+            Ok(false)
+        }
+
+        Commands::Mcp => {
+            commands::mcp::run()?;
             Ok(false)
         }
     }

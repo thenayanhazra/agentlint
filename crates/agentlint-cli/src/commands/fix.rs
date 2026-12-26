@@ -33,33 +33,10 @@ pub fn run(paths: Vec<PathBuf>, treat_as: Option<TreatAs>) -> anyhow::Result<()>
         };
 
         let findings = scan_file(&source, &registry, &opts);
-        let fixable: Vec<_> = findings.iter().filter(|f| f.fix.is_some()).collect();
-
-        if fixable.is_empty() {
+        let (content, applied) = apply_autofixes(&source.content, &findings);
+        if applied == 0 {
             println!("{}: no autofixable findings", path.display());
             continue;
-        }
-
-        // Apply fixes in reverse byte order to avoid position shifts
-        let mut content = source.content.clone();
-        let patches: Vec<(usize, usize, Option<String>)> = fixable
-            .iter()
-            .filter_map(|f| match &f.fix {
-                Some(Fix::Delete) => Some((f.span.byte_start, f.span.byte_end, None)),
-                Some(Fix::Replace { replacement }) => Some((
-                    f.span.byte_start,
-                    f.span.byte_end,
-                    Some(replacement.clone()),
-                )),
-                None => None,
-            })
-            .collect();
-
-        let valid_patches = select_non_overlapping_patches(patches);
-
-        for (start, end, replacement) in &valid_patches {
-            let replacement = replacement.as_deref().unwrap_or("");
-            content.replace_range(start..end, replacement);
         }
 
         // Atomic write
@@ -67,14 +44,47 @@ pub fn run(paths: Vec<PathBuf>, treat_as: Option<TreatAs>) -> anyhow::Result<()>
         std::fs::write(&tmp, &content)?;
         std::fs::rename(&tmp, path)?;
 
-        println!(
-            "{}: fixed {} finding(s)",
-            path.display(),
-            valid_patches.len()
-        );
+        println!("{}: fixed {} finding(s)", path.display(), applied);
     }
 
     Ok(())
+}
+
+/// Apply safe non-overlapping autofix patches in reverse byte order and return
+/// `(fixed_content, fixes_applied)`.
+pub(crate) fn apply_autofixes(
+    content: &str,
+    findings: &[agentlint_core::finding::Finding],
+) -> (String, usize) {
+    let patches: Vec<(usize, usize, Option<String>)> = findings
+        .iter()
+        .filter_map(|f| match &f.fix {
+            Some(Fix::Delete) => Some((f.span.byte_start, f.span.byte_end, None)),
+            Some(Fix::Replace { replacement }) => Some((
+                f.span.byte_start,
+                f.span.byte_end,
+                Some(replacement.clone()),
+            )),
+            None => None,
+        })
+        .collect();
+
+    let valid_patches = select_non_overlapping_patches(patches);
+    let mut fixed = content.to_owned();
+    let mut applied = 0usize;
+
+    for (start, end, replacement) in &valid_patches {
+        if *start <= *end
+            && *end <= fixed.len()
+            && fixed.is_char_boundary(*start)
+            && fixed.is_char_boundary(*end)
+        {
+            fixed.replace_range(*start..*end, replacement.as_deref().unwrap_or(""));
+            applied += 1;
+        }
+    }
+
+    (fixed, applied)
 }
 
 /// Sort patches in reverse byte order (breaking ties on `byte_start` by preferring
