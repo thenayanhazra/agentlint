@@ -79,11 +79,16 @@ class PreCommitHooksTest(unittest.TestCase):
             "skills/agentlint/SKILL.md",
             "AGENTS.md",
             "CLAUDE.md",
+            "GEMINI.md",
             ".cursorrules",
             ".clinerules",
             ".windsurfrules",
             ".cursor/rules/security.mdc",
             "packages/app/.cursor/rules/nested/rust.mdc",
+            ".windsurf/rules/security.md",
+            "packages/app/.windsurf/rules/nested/rust.md",
+            ".clinerules/security.md",
+            "packages/app/.clinerules/nested/rust.md",
             ".github/copilot-instructions.md",
             "mcp.json",
             "config/mcp.json",
@@ -104,6 +109,8 @@ class PreCommitHooksTest(unittest.TestCase):
             "package.json",
             "config/settings.json",
             "docs/notes.mdc",
+            ".windsurf/other.md",
+            "docs/clinerules.md",
         ]
         for path in should_not_match:
             with self.subTest(skip_path=path):

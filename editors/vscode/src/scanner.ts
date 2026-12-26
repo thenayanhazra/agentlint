@@ -132,7 +132,7 @@ export function loadWasmModule(pkgEntryPath?: string): AgentlintWasmModule {
 }
 
 const TARGET_FILE_RE =
-  /(^|\/)(skill|agents|claude)\.md$|(^|\/)\.(cursor|cline|windsurf)rules$|(^|\/)\.cursor\/rules\/.+\.mdc$|(^|\/)\.github\/copilot-instructions\.md$|(^|\/)\.claude\/settings(\.local)?\.json$|(^|\/).*(claude_desktop_config|desktop_config|mcp).*\.json$/i;
+  /(^|\/)(skill|agents|claude|gemini)\.md$|(^|\/)\.(cursor|cline|windsurf)rules$|(^|\/)\.cursor\/rules\/.+\.mdc$|(^|\/)\.windsurf\/rules\/.+\.md$|(^|\/)\.clinerules\/.+\.md$|(^|\/)\.github\/copilot-instructions\.md$|(^|\/)\.claude\/settings(\.local)?\.json$|(^|\/).*(claude_desktop_config|desktop_config|mcp).*\.json$/i;
 
 /**
  * Return true if the given file path matches a supported AI agent instruction

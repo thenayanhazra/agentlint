@@ -155,7 +155,7 @@ Pass `--no-ignore` to `agentlint check` to audit a repository with all inline su
 
 ## Rule Applicability Matrix
 
-`CursorRules` includes `.cursorrules`, `.clinerules`, `.windsurfrules`, and `.cursor/rules/*.mdc`. `ClaudeSettings` includes `.claude/settings.json` and `.claude/settings.local.json`.
+`CursorRules` includes `.cursorrules`, `.clinerules`, `.windsurfrules`, `.cursor/rules/*.mdc`, `.windsurf/rules/*.md`, and `.clinerules/*.md`. `ClaudeSettings` includes `.claude/settings.json` and `.claude/settings.local.json`.
 
 | Rule | SkillMd | ProjectMemoryMd | CursorRules | CopilotInstructions | GenericAgentMd | McpConfig | ClaudeSettings |
 |------|---------|-----------------|-------------|---------------------|----------------|-----------|----------------|

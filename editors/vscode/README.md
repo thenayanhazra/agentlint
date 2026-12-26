@@ -1,6 +1,6 @@
 # agentlint for VS Code & Cursor
 
-Real-time static security diagnostics and one-click Unicode autofixes for AI agent instruction files (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.cursor/rules/*.mdc`, `.github/copilot-instructions.md`) and MCP configurations (`mcp.json`, `claude_desktop_config.json`, `.claude/settings.json`).
+Real-time static security diagnostics and one-click Unicode autofixes for AI agent instruction files (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.clinerules`, `.windsurfrules`, `.cursor/rules/*.mdc`, `.windsurf/rules/*.md`, `.clinerules/*.md`, `.github/copilot-instructions.md`) and MCP configurations (`mcp.json`, `claude_desktop_config.json`, `.claude/settings.json`).
 
 Powered locally by **`agentlint-wasm`** (WebAssembly) — zero external binaries required, zero data leaves your editor.
 

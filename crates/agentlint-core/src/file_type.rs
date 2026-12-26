@@ -44,6 +44,17 @@ fn has_ancestor_pair(path: &Path, first: &str, second: &str) -> bool {
     comps.windows(2).any(|w| w[0] == first && w[1] == second)
 }
 
+/// Returns `true` if any ancestor directory component matches `name` (case-insensitive),
+/// e.g. `.clinerules` for `.clinerules/security.md`.
+fn has_ancestor_dir(path: &Path, name: &str) -> bool {
+    path.parent().is_some_and(|parent| {
+        parent
+            .components()
+            .filter_map(|c| c.as_os_str().to_str())
+            .any(|s| s.eq_ignore_ascii_case(name))
+    })
+}
+
 impl FileType {
     pub fn detect(path: &Path, treat_as: Option<TreatAs>) -> Self {
         // 1. Explicit override
@@ -69,7 +80,7 @@ impl FileType {
         // 2. Exact filename & directory-scoped matches
         match file_name.as_str() {
             "skill.md" => return Self::SkillMd,
-            "claude.md" | "agents.md" => return Self::ProjectMemoryMd,
+            "claude.md" | "agents.md" | "gemini.md" => return Self::ProjectMemoryMd,
             ".cursorrules" | ".clinerules" | ".windsurfrules" => return Self::CursorRules,
             "copilot-instructions.md" if parent == ".github" => return Self::CopilotInstructions,
             "settings.json" | "settings.local.json" if parent == ".claude" => {
@@ -78,8 +89,14 @@ impl FileType {
             _ => {}
         }
 
-        // 3. Cursor rule files under `.cursor/rules/*.mdc`
+        // 3. Cursor / Windsurf / Cline rule files
         if file_name.ends_with(".mdc") && has_ancestor_pair(path, ".cursor", "rules") {
+            return Self::CursorRules;
+        }
+        if file_name.ends_with(".md")
+            && (has_ancestor_pair(path, ".windsurf", "rules")
+                || has_ancestor_dir(path, ".clinerules"))
+        {
             return Self::CursorRules;
         }
 
@@ -189,6 +206,30 @@ mod tests {
             FileType::CursorRules
         );
         assert_eq!(
+            FileType::detect(Path::new(".clinerules"), None),
+            FileType::CursorRules
+        );
+        assert_eq!(
+            FileType::detect(Path::new(".windsurf/rules/security.md"), None),
+            FileType::CursorRules
+        );
+        assert_eq!(
+            FileType::detect(Path::new("repo/.windsurf/rules/nested/rust.md"), None),
+            FileType::CursorRules
+        );
+        assert_eq!(
+            FileType::detect(Path::new(".clinerules/security.md"), None),
+            FileType::CursorRules
+        );
+        assert_eq!(
+            FileType::detect(Path::new("repo/.clinerules/nested/rust.md"), None),
+            FileType::CursorRules
+        );
+        assert_eq!(
+            FileType::detect(Path::new("GEMINI.md"), None),
+            FileType::ProjectMemoryMd
+        );
+        assert_eq!(
             FileType::detect(Path::new(".github/copilot-instructions.md"), None),
             FileType::CopilotInstructions
         );
@@ -199,6 +240,14 @@ mod tests {
         );
         assert_eq!(
             FileType::detect(Path::new("docs/notes.mdc"), None),
+            FileType::Unknown
+        );
+        assert_eq!(
+            FileType::detect(Path::new(".windsurf/other.md"), None),
+            FileType::Unknown
+        );
+        assert_eq!(
+            FileType::detect(Path::new("docs/clinerules.md"), None),
             FileType::Unknown
         );
     }

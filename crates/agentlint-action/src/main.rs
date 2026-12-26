@@ -15,7 +15,7 @@ use agentlint_core::{
     source_file::SourceFile,
 };
 
-const ALLOWED_HIDDEN_DIRS: &[&str] = &[".claude", ".cursor", ".github"];
+const ALLOWED_HIDDEN_DIRS: &[&str] = &[".claude", ".clinerules", ".cursor", ".github", ".windsurf"];
 const SKIPPED_DIRS: &[&str] = &[".git", "node_modules"];
 
 fn main() {
