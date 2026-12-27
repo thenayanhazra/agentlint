@@ -2,7 +2,7 @@
   "name": "agentlint",
   "displayName": "agentlint — AI Agent Security Linter",
   "description": "Real-time static security analyzer for SKILL.md, AGENTS.md, CLAUDE.md, Cursor rules, and MCP configs powered by WebAssembly.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "thenayanhazra",
   "license": "MIT",
   "repository": {

@@ -5,6 +5,17 @@ All notable changes to `agentlint` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-27
+
+### Added
+- **VS Code & Cursor extension** (`editors/vscode/`) powered by `agentlint-wasm` (`wasm-bindgen --target nodejs`) with live `DiagnosticCollection` squiggles and `CodeActionProvider` autofixes.
+- **Stdio MCP Server mode (`agentlint mcp`)** exposing read-only `scan_content`, `autofix_content`, and `list_rules` JSON-RPC 2.0 tools, plus a self-auditing agent skill (`skills/agentlint/SKILL.md`).
+- **Native `pre-commit` hook** (`.pre-commit-hooks.yaml`) and `agentlint scan` CLI alias.
+- **Scaled Empirical Study 1 (`n = 480` public repositories)** with longitudinal history (`docs/empirical-history.json`) and scheduled monthly GitHub Action (`.github/workflows/monthly-empirical-study.yml`).
+
+### Fixed
+- Renamed GitHub Action Marketplace `name` in `action.yml` to `Agentlint AI Config Scanner` (eliminating collision with the existing `agentlint` GitHub user/Marketplace listing) and kept `description` within the 125-character Marketplace limit.
+
 ## [0.3.0] - 2026-12-18
 
 ### Added
