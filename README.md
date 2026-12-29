@@ -1,6 +1,7 @@
 # agentlint
 
 [![CI](https://github.com/thenayanhazra/agentlint/actions/workflows/ci.yml/badge.svg)](https://github.com/thenayanhazra/agentlint/actions/workflows/ci.yml)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Agentlint%20AI%20Config%20Scanner-1f6feb?logo=github)](https://github.com/marketplace/actions/agentlint-ai-config-scanner)
 [![Live Playground](https://img.shields.io/badge/Playground-Live%20WASM-0ea5e9.svg)](https://thenayanhazra.github.io/agentlint/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 

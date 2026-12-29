@@ -5,6 +5,17 @@ All notable changes to `agentlint` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-29
+
+### Added
+- Auto-discovery support for Windsurf (`.windsurfrules`, `.windsurf/rules/*.md`), Cline (`.clinerules`, `.clinerules/*.md`), and `GEMINI.md` across core, CLI, GitHub Action, WASM, VS Code extension, and `pre-commit` hook (#23).
+- `agentlint scan --fix` / `agentlint check --fix` in-place atomic autofix mode plus exhaustive regression tests for all 9 `AGT001` bidi control codepoints (#24).
+- Automated pre-built VS Code / Cursor `.vsix` extension packaging (`agentlint-vscode-<tag>.vsix`) attached to GitHub Releases.
+- Live GitHub Actions Marketplace badge in `README.md`.
+
+### Fixed
+- Removed unused `saphyr` and `walkdir` dependencies from `agentlint-core/Cargo.toml`, eliminating Cargo manifest warnings.
+
 ## [0.4.0] - 2026-12-27
 
 ### Added

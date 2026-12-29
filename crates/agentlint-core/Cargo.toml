@@ -1,6 +1,6 @@
 [package]
 name        = "agentlint-core"
-version     = "0.4.0"
+version     = "0.4.1"
 edition     = "2021"
 description = "Core static analysis engine for AI agent instruction files and MCP configs"
 license     = "MIT"
@@ -16,7 +16,6 @@ tree-sitter-md = ["dep:tree-sitter", "dep:tree-sitter-md"]
 serde          = { workspace = true }
 serde_json     = { workspace = true }
 toml           = { workspace = true }
-saphyr         = { workspace = true }
 tree-sitter    = { workspace = true, optional = true }
 tree-sitter-md = { workspace = true, optional = true }
 regex          = { workspace = true }
@@ -29,7 +28,6 @@ thiserror      = { workspace = true }
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 miette         = { workspace = true }
 owo-colors     = { workspace = true }
-walkdir        = { workspace = true }
 
 [dev-dependencies]
 insta    = { workspace = true }
