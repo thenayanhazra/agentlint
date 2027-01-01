@@ -284,6 +284,142 @@
           "affected_repos_pct": 0.6
         }
       ]
+    },
+    {
+      "generated_at_utc": "2027-01-01T14:29:14Z",
+      "month": "2027-01",
+      "mode": "github-search",
+      "agentlint_version": "agentlint 0.4.1",
+      "min_severity": "info",
+      "repositories_scanned": 450,
+      "repositories_with_target_files": 441,
+      "files_scanned": 455,
+      "repositories_with_findings": 104,
+      "repository_finding_prevalence_pct": 23.1,
+      "repositories_with_critical_or_error": 48,
+      "repositories_with_critical_or_error_pct": 10.7,
+      "total_findings": 4323,
+      "security_findings": 3314,
+      "info_findings": 1009,
+      "autofixable_findings": 20,
+      "autofixable_share_pct": 0.5,
+      "unique_rules_triggered": 13,
+      "by_surface": {
+        ".cursor/rules/*.mdc": {
+          "files": 75,
+          "repos_with_surface": 68,
+          "repos_with_findings": 10,
+          "repo_finding_rate_pct": 14.7
+        },
+        "claude_desktop_config.json": {
+          "files": 70,
+          "repos_with_surface": 68,
+          "repos_with_findings": 13,
+          "repo_finding_rate_pct": 19.1
+        },
+        "SKILL.md": {
+          "files": 69,
+          "repos_with_surface": 69,
+          "repos_with_findings": 40,
+          "repo_finding_rate_pct": 58.0
+        },
+        "AGENTS.md": {
+          "files": 69,
+          "repos_with_surface": 69,
+          "repos_with_findings": 15,
+          "repo_finding_rate_pct": 21.7
+        },
+        ".cursorrules": {
+          "files": 68,
+          "repos_with_surface": 68,
+          "repos_with_findings": 10,
+          "repo_finding_rate_pct": 14.7
+        },
+        "mcp.json": {
+          "files": 64,
+          "repos_with_surface": 59,
+          "repos_with_findings": 13,
+          "repo_finding_rate_pct": 22.0
+        },
+        ".claude/settings.json": {
+          "files": 40,
+          "repos_with_surface": 40,
+          "repos_with_findings": 3,
+          "repo_finding_rate_pct": 7.5
+        }
+      },
+      "top_rules": [
+        {
+          "rule_id": "AGT004",
+          "severity": "warn",
+          "findings": 3044,
+          "affected_repos": 3,
+          "affected_repos_pct": 0.7
+        },
+        {
+          "rule_id": "AGT006",
+          "severity": "info",
+          "findings": 991,
+          "affected_repos": 37,
+          "affected_repos_pct": 8.2
+        },
+        {
+          "rule_id": "AGT081",
+          "severity": "warn",
+          "findings": 108,
+          "affected_repos": 10,
+          "affected_repos_pct": 2.2
+        },
+        {
+          "rule_id": "AGT042",
+          "severity": "critical",
+          "findings": 62,
+          "affected_repos": 15,
+          "affected_repos_pct": 3.3
+        },
+        {
+          "rule_id": "AGT060",
+          "severity": "warn",
+          "findings": 35,
+          "affected_repos": 19,
+          "affected_repos_pct": 4.2
+        },
+        {
+          "rule_id": "AGT002",
+          "severity": "error",
+          "findings": 20,
+          "affected_repos": 4,
+          "affected_repos_pct": 0.9
+        },
+        {
+          "rule_id": "AGT080",
+          "severity": "info",
+          "findings": 18,
+          "affected_repos": 18,
+          "affected_repos_pct": 4.0
+        },
+        {
+          "rule_id": "AGT041",
+          "severity": "error",
+          "findings": 18,
+          "affected_repos": 8,
+          "affected_repos_pct": 1.8
+        },
+        {
+          "rule_id": "AGT043",
+          "severity": "error",
+          "findings": 13,
+          "affected_repos": 13,
+          "affected_repos_pct": 2.9
+        },
+        {
+          "rule_id": "AGT061",
+          "severity": "error",
+          "findings": 9,
+          "affected_repos": 7,
+          "affected_repos_pct": 1.6
+        }
+      ]
     }
   ]
 }

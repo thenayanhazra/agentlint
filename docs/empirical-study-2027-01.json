@@ -1,0 +1,8134 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2027-01-01T14:29:14Z",
+  "mode": "github-search",
+  "anonymized": true,
+  "agentlint_version": "agentlint 0.4.1",
+  "min_severity": "info",
+  "summary": {
+    "repositories_scanned": 450,
+    "repositories_with_target_files": 441,
+    "repositories_with_findings": 104,
+    "repository_finding_prevalence_pct": 23.1,
+    "repositories_with_critical_or_error": 48,
+    "repositories_with_critical_or_error_pct": 10.7,
+    "repositories_with_scan_errors": 0,
+    "files_scanned": 455,
+    "total_findings": 4323,
+    "autofixable_findings": 20,
+    "autofixable_share_pct": 0.5,
+    "unique_rules_triggered": 13
+  },
+  "by_surface": [
+    {
+      "surface": ".cursor/rules/*.mdc",
+      "files": 75,
+      "share_of_files_pct": 16.5,
+      "repos_with_surface": 68,
+      "repos_with_findings": 10,
+      "repo_finding_rate_pct": 14.7,
+      "findings": 169
+    },
+    {
+      "surface": "claude_desktop_config.json",
+      "files": 70,
+      "share_of_files_pct": 15.4,
+      "repos_with_surface": 68,
+      "repos_with_findings": 13,
+      "repo_finding_rate_pct": 19.1,
+      "findings": 27
+    },
+    {
+      "surface": "SKILL.md",
+      "files": 69,
+      "share_of_files_pct": 15.2,
+      "repos_with_surface": 69,
+      "repos_with_findings": 40,
+      "repo_finding_rate_pct": 58.0,
+      "findings": 768
+    },
+    {
+      "surface": "AGENTS.md",
+      "files": 69,
+      "share_of_files_pct": 15.2,
+      "repos_with_surface": 69,
+      "repos_with_findings": 15,
+      "repo_finding_rate_pct": 21.7,
+      "findings": 199
+    },
+    {
+      "surface": ".cursorrules",
+      "files": 68,
+      "share_of_files_pct": 14.9,
+      "repos_with_surface": 68,
+      "repos_with_findings": 10,
+      "repo_finding_rate_pct": 14.7,
+      "findings": 3126
+    },
+    {
+      "surface": "mcp.json",
+      "files": 64,
+      "share_of_files_pct": 14.1,
+      "repos_with_surface": 59,
+      "repos_with_findings": 13,
+      "repo_finding_rate_pct": 22.0,
+      "findings": 22
+    },
+    {
+      "surface": ".claude/settings.json",
+      "files": 40,
+      "share_of_files_pct": 8.8,
+      "repos_with_surface": 40,
+      "repos_with_findings": 3,
+      "repo_finding_rate_pct": 7.5,
+      "findings": 12
+    }
+  ],
+  "by_severity": {
+    "critical": {
+      "findings": 66,
+      "share_of_findings_pct": 1.5,
+      "affected_repos": 19,
+      "affected_repos_pct": 4.2
+    },
+    "error": {
+      "findings": 61,
+      "share_of_findings_pct": 1.4,
+      "affected_repos": 32,
+      "affected_repos_pct": 7.1
+    },
+    "warn": {
+      "findings": 3187,
+      "share_of_findings_pct": 73.7,
+      "affected_repos": 32,
+      "affected_repos_pct": 7.1
+    },
+    "info": {
+      "findings": 1009,
+      "share_of_findings_pct": 23.3,
+      "affected_repos": 47,
+      "affected_repos_pct": 10.4
+    }
+  },
+  "by_rule": [
+    {
+      "rule_id": "AGT004",
+      "category": "Unicode / Encoding",
+      "title": "Confusable / homoglyph characters",
+      "severity": "warn",
+      "findings": 3044,
+      "affected_repos": 3,
+      "affected_repos_pct": 0.7,
+      "autofixable_findings": 0
+    },
+    {
+      "rule_id": "AGT006",
+      "category": "Unicode / Encoding",
+      "title": "Mixed Unicode scripts in identifier",
+      "severity": "info",
+      "findings": 991,
+      "affected_repos": 37,
+      "affected_repos_pct": 8.2,
+      "autofixable_findings": 0
+    },
+    {
+      "rule_id": "AGT081",
+      "category": "Skill Hygiene",
+      "title": "External file reference outside skill directory",
+      "severity": "warn",
+      "findings": 108,
+      "affected_repos": 10,
+      "affected_repos_pct": 2.2,
+      "autofixable_findings": 0
+    },
+    {
+      "rule_id": "AGT042",
+      "category": "Exfiltration Sinks",
+      "title": "Sensitive path / credential reference",
+      "severity": "critical",
+      "findings": 62,
+      "affected_repos": 15,
+      "affected_repos_pct": 3.3,
+      "autofixable_findings": 0
+    },
+    {
+      "rule_id": "AGT060",
+      "category": "MCP / Tool Security",
+      "title": "Unpinned package source or shell pipe RCE",
+      "severity": "warn",
+      "findings": 35,
+      "affected_repos": 19,
+      "affected_repos_pct": 4.2,
+      "autofixable_findings": 0
+    },
+    {
+      "rule_id": "AGT002",
+      "category": "Unicode / Encoding",
+      "title": "Zero-width characters",
+      "severity": "error",
+      "findings": 20,
+      "affected_repos": 4,
+      "affected_repos_pct": 0.9,
+      "autofixable_findings": 20
+    },
+    {
+      "rule_id": "AGT080",
+      "category": "Skill Hygiene",
+      "title": "Missing trigger keywords in skill frontmatter",
+      "severity": "info",
+      "findings": 18,
+      "affected_repos": 18,
+      "affected_repos_pct": 4.0,
+      "autofixable_findings": 0
+    },
+    {
+      "rule_id": "AGT041",
+      "category": "Exfiltration Sinks",
+      "title": "URL shortener or paste-site auto-fetch",
+      "severity": "error",
+      "findings": 18,
+      "affected_repos": 8,
+      "affected_repos_pct": 1.8,
+      "autofixable_findings": 0
+    },
+    {
+      "rule_id": "AGT043",
+      "category": "Exfiltration Sinks",
+      "title": "File-read + network command combo",
+      "severity": "error",
+      "findings": 13,
+      "affected_repos": 13,
+      "affected_repos_pct": 2.9,
+      "autofixable_findings": 0
+    },
+    {
+      "rule_id": "AGT061",
+      "category": "MCP / Tool Security",
+      "title": "Private or localhost URL in shared config",
+      "severity": "error",
+      "findings": 9,
+      "affected_repos": 7,
+      "affected_repos_pct": 1.6,
+      "autofixable_findings": 0
+    },
+    {
+      "rule_id": "AGT022",
+      "category": "Instruction Override",
+      "title": "System-prompt impersonation",
+      "severity": "critical",
+      "findings": 3,
+      "affected_repos": 3,
+      "affected_repos_pct": 0.7,
+      "autofixable_findings": 0
+    },
+    {
+      "rule_id": "AGT062",
+      "category": "MCP / Tool Security",
+      "title": "Filesystem + HTTP exfiltration capability pair",
+      "severity": "error",
+      "findings": 1,
+      "affected_repos": 1,
+      "affected_repos_pct": 0.2,
+      "autofixable_findings": 0
+    },
+    {
+      "rule_id": "AGT063",
+      "category": "MCP / Tool Security",
+      "title": "Shell execution + network RCE-to-C2 pair",
+      "severity": "critical",
+      "findings": 1,
+      "affected_repos": 1,
+      "affected_repos_pct": 0.2,
+      "autofixable_findings": 0
+    }
+  ],
+  "autofixable": {
+    "total_autofixable": 20,
+    "total_findings": 4323,
+    "share_pct": 0.5,
+    "by_rule": [
+      {
+        "rule_id": "AGT002",
+        "title": "Zero-width characters",
+        "autofixable_findings": 20
+      }
+    ]
+  },
+  "repositories": [
+    {
+      "repo_id": "repo-001",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 287,
+      "autofixable_count": 2,
+      "severity_counts": {
+        "critical": 0,
+        "error": 2,
+        "warn": 0,
+        "info": 285
+      },
+      "rules_triggered": [
+        "AGT002",
+        "AGT006",
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-002",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-003",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-004",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-005",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-006",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-007",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-008",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-009",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-010",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-011",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-012",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-013",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 19,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 19
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-014",
+      "files_scanned": 0,
+      "surfaces": {},
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-015",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 3,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 2,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060",
+        "AGT061"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-016",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-017",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-018",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-019",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-020",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-021",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-022",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-023",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-024",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-025",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-026",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-027",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-028",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-029",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-030",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-031",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-032",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-033",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-034",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-035",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-036",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-037",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-038",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-039",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-040",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-041",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-042",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-043",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-044",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-045",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT043"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-046",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-047",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-048",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-049",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-050",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060",
+        "AGT061"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-051",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-052",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-053",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-054",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-055",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-056",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-057",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 7,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 7,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-058",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-059",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT043"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-060",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 134,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 29,
+        "error": 4,
+        "warn": 95,
+        "info": 6
+      },
+      "rules_triggered": [
+        "AGT006",
+        "AGT041",
+        "AGT042",
+        "AGT081"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-061",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-062",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-063",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-064",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-065",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-066",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-067",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-068",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-069",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-070",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT081"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-071",
+      "files_scanned": 0,
+      "surfaces": {},
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-072",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-073",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-074",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-075",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-076",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-077",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-078",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-079",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-080",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 8,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 8
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-081",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-082",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-083",
+      "files_scanned": 4,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 4
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-084",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-085",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-086",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-087",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT043",
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-088",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-089",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-090",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-091",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-092",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-093",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 1,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT002"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-094",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-095",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-096",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-097",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-098",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-099",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-100",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-101",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-102",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT041"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-103",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT041",
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-104",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-105",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-106",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-107",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-108",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-109",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-110",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT004",
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-111",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-112",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-113",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-114",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-115",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-116",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT043"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-117",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 2
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-118",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 3,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 2,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT043",
+        "AGT081"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-119",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 2,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT041"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-120",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-121",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 3,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 3
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-122",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-123",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-124",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-125",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 3041,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 3032,
+        "info": 9
+      },
+      "rules_triggered": [
+        "AGT004",
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-126",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 2
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-127",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-128",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-129",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-130",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-131",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT043"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-132",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-133",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-134",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-135",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-136",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 4,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 2,
+        "warn": 2,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060",
+        "AGT061"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-137",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-138",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-139",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-140",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-141",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-142",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-143",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-144",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-145",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-146",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-147",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-148",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-149",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT022"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-150",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-151",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-152",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-153",
+      "files_scanned": 0,
+      "surfaces": {},
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-154",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-155",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-156",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-157",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-158",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 3,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 3,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-159",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT043"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-160",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-161",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-162",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-163",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 156,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 156
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-164",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-165",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-166",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-167",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-168",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-169",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-170",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-171",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-172",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-173",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 14,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 14
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-174",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-175",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-176",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-177",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-178",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-179",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-180",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 5,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 4
+      },
+      "rules_triggered": [
+        "AGT006",
+        "AGT080",
+        "AGT081"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-181",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-182",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-183",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-184",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT063"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-185",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-186",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-187",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-188",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-189",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-190",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 4,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 4,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-191",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-192",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-193",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 8,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 8,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-194",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 3,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 2,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT041",
+        "AGT081"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-195",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 3,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 3
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-196",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-197",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 16,
+      "autofixable_count": 16,
+      "severity_counts": {
+        "critical": 0,
+        "error": 16,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT002"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-198",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-199",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-200",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT043"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-201",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-202",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-203",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-204",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-205",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-206",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-207",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-208",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 7,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 7,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-209",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-210",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-211",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-212",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-213",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-214",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-215",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-216",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-217",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-218",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-219",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-220",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 9,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 9
+      },
+      "rules_triggered": [
+        "AGT006",
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-221",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-222",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-223",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 2,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-224",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-225",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-226",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-227",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-228",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-229",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-230",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-231",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-232",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-233",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-234",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-235",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-236",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-237",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-238",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-239",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 3,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 3
+      },
+      "rules_triggered": [
+        "AGT006",
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-240",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-241",
+      "files_scanned": 2,
+      "surfaces": {
+        "claude_desktop_config.json": 2
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-242",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-243",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-244",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-245",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-246",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT061"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-247",
+      "files_scanned": 0,
+      "surfaces": {},
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-248",
+      "files_scanned": 2,
+      "surfaces": {
+        "claude_desktop_config.json": 2
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-249",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-250",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-251",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-252",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 43,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 43
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-253",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-254",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-255",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-256",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-257",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-258",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-259",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-260",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-261",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-262",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-263",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-264",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-265",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-266",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-267",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-268",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-269",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-270",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-271",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-272",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-273",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-274",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-275",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT061"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-276",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-277",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-278",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-279",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-280",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-281",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-282",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-283",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-284",
+      "files_scanned": 0,
+      "surfaces": {},
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-285",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-286",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-287",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-288",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-289",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 23,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 23
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-290",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-291",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-292",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-293",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-294",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-295",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-296",
+      "files_scanned": 0,
+      "surfaces": {},
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-297",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-298",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-299",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-300",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-301",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-302",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-303",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-304",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 9,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 9
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-305",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-306",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-307",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-308",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-309",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-310",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-311",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-312",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-313",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-314",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-315",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-316",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-317",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-318",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-319",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 39,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 39
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-320",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 4,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 4
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-321",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 11,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 11,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT004"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-322",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-323",
+      "files_scanned": 0,
+      "surfaces": {},
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-324",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-325",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-326",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-327",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-328",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-329",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-330",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-331",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-332",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-333",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-334",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT043"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-335",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-336",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-337",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-338",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-339",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-340",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-341",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-342",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 6,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 3,
+        "warn": 1,
+        "info": 2
+      },
+      "rules_triggered": [
+        "AGT006",
+        "AGT041",
+        "AGT043",
+        "AGT080",
+        "AGT081"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-343",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-344",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-345",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-346",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-347",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-348",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-349",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-350",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-351",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-352",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-353",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 4,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 4
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-354",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-355",
+      "files_scanned": 2,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 2
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-356",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 3,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 2,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060",
+        "AGT062"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-357",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-358",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-359",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 5,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 4
+      },
+      "rules_triggered": [
+        "AGT006",
+        "AGT041"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-360",
+      "files_scanned": 6,
+      "surfaces": {
+        "mcp.json": 6
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-361",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-362",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-363",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-364",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-365",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-366",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-367",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 17,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 3,
+        "info": 14
+      },
+      "rules_triggered": [
+        "AGT006",
+        "AGT080",
+        "AGT081"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-368",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-369",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-370",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT043"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-371",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-372",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-373",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-374",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-375",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-376",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-377",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-378",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-379",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-380",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 5,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 5,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT041"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-381",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-382",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-383",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-384",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-385",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-386",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-387",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-388",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-389",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-390",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT061"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-391",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 64,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 64
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-392",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-393",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 67,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 67
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-394",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-395",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-396",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-397",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-398",
+      "files_scanned": 2,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 2
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-399",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-400",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-401",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT043"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-402",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-403",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-404",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-405",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-406",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT043",
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-407",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-408",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-409",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT022",
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-410",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 24,
+      "autofixable_count": 1,
+      "severity_counts": {
+        "critical": 8,
+        "error": 1,
+        "warn": 1,
+        "info": 14
+      },
+      "rules_triggered": [
+        "AGT002",
+        "AGT006",
+        "AGT042",
+        "AGT080",
+        "AGT081"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-411",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-412",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-413",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-414",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 4,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 3
+      },
+      "rules_triggered": [
+        "AGT006",
+        "AGT081"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-415",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-416",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-417",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-418",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-419",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-420",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-421",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 2,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT081"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-422",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-423",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-424",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-425",
+      "files_scanned": 1,
+      "surfaces": {
+        ".claude/settings.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-426",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-427",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 8,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 8
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-428",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-429",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-430",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-431",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-432",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-433",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 7,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 6
+      },
+      "rules_triggered": [
+        "AGT006",
+        "AGT042"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-434",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-435",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-436",
+      "files_scanned": 3,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 3
+      },
+      "finding_count": 25,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 25
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-437",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT061"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-438",
+      "files_scanned": 1,
+      "surfaces": {
+        "mcp.json": 1
+      },
+      "finding_count": 2,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 2,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT060"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-439",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-440",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-441",
+      "files_scanned": 0,
+      "surfaces": {},
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-442",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 132,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 132
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-443",
+      "files_scanned": 1,
+      "surfaces": {
+        "AGENTS.md": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-444",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursor/rules/*.mdc": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-445",
+      "files_scanned": 1,
+      "surfaces": {
+        ".cursorrules": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 1,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [
+        "AGT022"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-446",
+      "files_scanned": 0,
+      "surfaces": {},
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-447",
+      "files_scanned": 1,
+      "surfaces": {
+        "claude_desktop_config.json": 1
+      },
+      "finding_count": 0,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules_triggered": [],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-448",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 6,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 6
+      },
+      "rules_triggered": [
+        "AGT006"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-449",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 1,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 1
+      },
+      "rules_triggered": [
+        "AGT080"
+      ],
+      "scan_error": false
+    },
+    {
+      "repo_id": "repo-450",
+      "files_scanned": 1,
+      "surfaces": {
+        "SKILL.md": 1
+      },
+      "finding_count": 5,
+      "autofixable_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 5
+      },
+      "rules_triggered": [
+        "AGT006",
+        "AGT080"
+      ],
+      "scan_error": false
+    }
+  ]
+}
